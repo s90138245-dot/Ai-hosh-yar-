@@ -10,7 +10,7 @@
 <link href="https://cdn.jsdelivr.net/gh/rastikdar/samim-font/dist/font-face.css" rel="stylesheet" />
 <link href="https://cdn.font-store.ir/sahra.css" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
 html,body{height:100%;margin:0;padding:0;overflow:hidden;}
@@ -86,10 +86,10 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 .rarity-legendary{color:#eab308;}
 @keyframes prizeFlash{0%{transform:scale(1);}50%{transform:scale(1.15);}100%{transform:scale(1);}}
 .prize-flash{animation:prizeFlash .5s ease;}
-/* ===== Messenger-style Chat ===== */
-.chat-msg-wrap{display:flex;margin-bottom:.5rem;position:relative;}
+/* ===== Messenger Chat ===== */
+.chat-msg-wrap{display:flex;margin-bottom:.5rem;position:relative;align-items:flex-start;}
 .chat-msg-wrap.mine{justify-content:flex-start;flex-direction:row-reverse;}
-.chat-msg-bubble{max-width:78%;padding:.5rem .75rem;border-radius:1rem;font-size:.875rem;line-height:1.75;position:relative;word-break:break-word;white-space:pre-wrap;}
+.chat-msg-bubble{max-width:72%;padding:.5rem .75rem;border-radius:1rem;font-size:.875rem;line-height:1.75;position:relative;word-break:break-word;white-space:pre-wrap;}
 .chat-msg-wrap.mine .chat-msg-bubble{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border-bottom-left-radius:.25rem;}
 .chat-msg-wrap.theirs .chat-msg-bubble{background:rgba(30,41,59,.85);color:#e2e8f0;border-bottom-right-radius:.25rem;border:1px solid rgba(148,163,184,.15);}
 .chat-msg-meta{font-size:.65rem;opacity:.7;margin-top:.25rem;display:flex;gap:.35rem;align-items:center;}
@@ -98,8 +98,6 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 .chat-msg-wrap:hover .chat-msg-more{opacity:1;}
 .chat-msg-more:active{transform:scale(.92);}
 .msg-media{max-width:100%;border-radius:.75rem;margin-bottom:.25rem;display:block;}
-.msg-voice{display:flex;align-items:center;gap:.5rem;padding:.25rem 0;}
-.msg-voice audio{max-width:200px;height:32px;}
 .msg-edited{font-size:.65rem;opacity:.6;margin-right:.25rem;}
 .chat-msg-menu{position:absolute;background:rgba(15,23,42,.98);border:1px solid rgba(148,163,184,.25);border-radius:.75rem;padding:.35rem;z-index:100;box-shadow:0 8px 32px rgba(0,0,0,.6);min-width:130px;backdrop-filter:blur(12px);}
 .chat-msg-menu button{display:flex;align-items:center;gap:.5rem;width:100%;padding:.5rem .75rem;border-radius:.5rem;font-size:.8rem;text-align:right;color:#e2e8f0;background:transparent;border:none;cursor:pointer;transition:background .15s;}
@@ -111,42 +109,54 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 #replyBar{background:rgba(30,41,59,.85);border-right:3px solid var(--theme-primary);padding:.35rem .6rem;border-radius:.5rem;font-size:.8rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;gap:.5rem;}
 #replyBar .reply-content{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85;}
 #replyBar button{color:#f87171;font-size:.9rem;flex-shrink:0;}
-.edit-indicator{font-size:.7rem;opacity:.7;margin-bottom:.25rem;color:#fbbf24;display:flex;align-items:center;gap:.25rem;}
-/* Profile Modal */
-.profile-step{transition:all .3s ease;}
+.chat-msg-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,var(--theme-primary),var(--theme-secondary));flex-shrink:0;cursor:pointer;margin:0 .35rem;align-self:flex-end;overflow:hidden;transition:transform .15s;border:2px solid rgba(255,255,255,.1);}
+.chat-msg-avatar:hover{transform:scale(1.1);border-color:var(--theme-accent);}
+.chat-msg-name{font-size:.7rem;font-weight:700;color:var(--theme-accent);margin-bottom:.15rem;cursor:pointer;display:inline-block;}
+.chat-msg-name:hover{text-decoration:underline;}
+/* ===== Profile & Forms ===== */
 .profile-avatar-preview{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,var(--theme-primary),var(--theme-secondary));margin:0 auto .75rem;border:3px solid rgba(255,255,255,.2);box-shadow:0 0 30px rgba(139,92,246,.4);}
 .profile-emoji-btn{aspect-ratio:1;border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:rgba(30,41,59,.6);border:2px solid transparent;cursor:pointer;transition:all .15s;}
 .profile-emoji-btn:hover{background:rgba(99,102,241,.3);}
 .profile-emoji-btn.active{border-color:var(--theme-accent);background:rgba(99,102,241,.4);transform:scale(1.05);}
-/* Group modal */
-.group-member-chip{display:inline-flex;align-items:center;gap:.35rem;background:rgba(99,102,241,.2);border:1px solid rgba(148,163,184,.3);border-radius:999px;padding:.25rem .6rem;font-size:.75rem;margin:.2rem;cursor:pointer;}
-.group-member-chip.selected{background:rgba(34,197,94,.3);border-color:#22c55e;}
-/* Chat list item */
 .chat-list-item{display:flex;align-items:center;gap:.75rem;padding:.75rem;border-radius:1rem;cursor:pointer;transition:background .15s;background:rgba(30,41,59,.5);margin-bottom:.5rem;border:1px solid rgba(148,163,184,.1);}
 .chat-list-item:hover{background:rgba(99,102,241,.2);border-color:rgba(99,102,241,.4);}
-.chat-list-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,var(--theme-primary),var(--theme-secondary));flex-shrink:0;}
+.chat-list-avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,var(--theme-primary),var(--theme-secondary));flex-shrink:0;overflow:hidden;}
+.chat-list-avatar img{width:100%;height:100%;object-fit:cover;}
 .chat-list-info{flex:1;min-width:0;}
 .chat-list-name{font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:.35rem;}
 .chat-list-preview{font-size:.75rem;color:#94a3b8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.15rem;}
 .chat-list-meta{font-size:.65rem;color:#64748b;text-align:left;flex-shrink:0;}
-.chat-list-badge{background:#ef4444;color:#fff;border-radius:999px;min-width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;padding:0 .35rem;margin-top:.25rem;}
-/* Recording */
-@keyframes recPulse{0%,100%{background:#ef4444;transform:scale(1);}50%{background:#dc2626;transform:scale(1.1);}}
-.recording-btn{animation:recPulse 1s infinite !important;border-radius:50% !important;}
-/* Empty state */
 .empty-state{text-align:center;color:#64748b;padding:2rem 1rem;font-size:.85rem;}
 .empty-state .empty-icon{font-size:3rem;margin-bottom:.5rem;opacity:.5;}
-/* Channel badge */
 .badge-channel{background:rgba(234,179,8,.2);color:#fbbf24;font-size:.6rem;padding:.1rem .35rem;border-radius:.35rem;font-weight:700;}
-.badge-admin{background:rgba(34,197,94,.2);color:#4ade80;font-size:.6rem;padding:.1rem .35rem;border-radius:.35rem;font-weight:700;}
+.user-profile-card{text-align:center;padding:1rem;}
+.user-profile-avatar{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,var(--theme-primary),var(--theme-secondary));margin:0 auto .75rem;border:3px solid rgba(255,255,255,.2);overflow:hidden;}
+.user-profile-name{font-size:1.2rem;font-weight:800;margin-bottom:.25rem;}
+.user-profile-id{font-size:.8rem;color:#94a3b8;margin-bottom:1rem;}
+/* استایل قطعی برای ورودی‌ها (رفع مشکل سفید شدن در موبایل) */
+input, textarea, select {
+    background-color: #1e293b !important;
+    color: #ffffff !important;
+    border: 1px solid #475569 !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    font-family: inherit !important;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: #6366f1 !important;
+    outline: none !important;
+}
+input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+}
 </style>
 </head>
 <body class="text-slate-100">
 <canvas id="galaxyCanvas"></canvas>
 <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
 
-<!-- ===== Profile Setup Modal ===== -->
-<div id="profileSetupModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4" style="z-index:200">
+<!-- Profile Setup Modal -->
+<div id="profileSetupModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center p-4" style="z-index:9999">
 <div class="glass rounded-3xl p-6 w-full max-w-md pop-in">
   <div class="text-center mb-4">
     <div class="text-5xl mb-2">👋</div>
@@ -159,13 +169,13 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
     <div id="profileSetupEmojiGrid" class="grid grid-cols-8 gap-1.5 mb-4"></div>
     <label class="block mb-3">
       <span class="text-xs text-slate-400">اسم نمایشی:</span>
-      <input id="profileSetupName" type="text" maxlength="20" placeholder="مثلاً علی" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-500" />
+      <input id="profileSetupName" type="text" maxlength="20" placeholder="مثلاً علی" class="mt-1 w-full rounded-xl px-3 py-2.5 text-sm" />
     </label>
     <label class="block mb-4">
       <span class="text-xs text-slate-400">آیدی اختصاصی:</span>
       <div class="mt-1 flex items-center gap-2">
         <span class="text-indigo-400 font-bold">@</span>
-        <input id="profileSetupId" type="text" maxlength="20" placeholder="username" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm outline-none focus:border-indigo-500" dir="ltr" style="text-align:left" />
+        <input id="profileSetupId" type="text" maxlength="20" placeholder="username" class="flex-1 rounded-xl px-3 py-2.5 text-sm" dir="ltr" style="text-align:left" />
       </div>
       <p id="profileSetupIdStatus" class="text-[10px] mt-1 text-slate-500">فقط حروف انگلیسی، عدد و _</p>
     </label>
@@ -174,7 +184,7 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div>
 
-<!-- ===== Profile Modal ===== -->
+<!-- Profile Edit Modal -->
 <div id="profileModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:150">
 <div class="glass rounded-3xl p-5 w-full max-w-md pop-in">
   <div class="flex justify-between items-center mb-3">
@@ -185,35 +195,46 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div>
 
-<!-- ===== New Group Modal ===== -->
-<div id="newGroupModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:160">
-<div class="glass rounded-3xl p-5 w-full max-w-md pop-in" style="max-height:90dvh;overflow-y:auto">
+<!-- User Profile Modal -->
+<div id="userProfileModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:180">
+<div class="glass rounded-3xl p-5 w-full max-w-md pop-in">
   <div class="flex justify-between items-center mb-3">
-    <h3 class="font-bold text-lg">ساخت گروه جدید</h3>
-    <button id="closeNewGroupModal" class="text-slate-400 text-xl">✕</button>
+    <h3 class="font-bold text-lg">پروفایل</h3>
+    <button id="closeUserProfileModal" class="text-slate-400 text-xl">✕</button>
   </div>
-  <label class="block mb-3">
-    <span class="text-xs text-slate-400">اسم گروه:</span>
-    <input id="newGroupName" type="text" maxlength="30" placeholder="مثلاً دوستای بازی" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" />
-  </label>
-  <label class="block mb-3">
-    <span class="text-xs text-slate-400">ایموجی گروه:</span>
-    <div id="newGroupEmojiGrid" class="grid grid-cols-8 gap-1.5 mt-1"></div>
-  </label>
-  <p class="text-xs text-slate-400 mb-2">اعضای گروه:</p>
-  <div id="newGroupMembersList" class="mb-3 max-h-40 overflow-y-auto"></div>
-  <button id="createGroupBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 font-bold">ساخت گروه ✨</button>
+  <div id="userProfileBody"></div>
 </div>
 </div>
 
-<!-- ===== Edit Message Modal ===== -->
+<!-- New Group/Channel Modal -->
+<div id="newGroupModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:160">
+<div class="glass rounded-3xl p-5 w-full max-w-md pop-in" style="max-height:90dvh;overflow-y:auto">
+  <div class="flex justify-between items-center mb-3">
+    <h3 class="font-bold text-lg" id="newGroupModalTitle">ساخت گروه جدید</h3>
+    <button id="closeNewGroupModal" class="text-slate-400 text-xl">✕</button>
+  </div>
+  <label class="block mb-3">
+    <span class="text-xs text-slate-400">اسم:</span>
+    <input id="newGroupName" type="text" maxlength="30" placeholder="مثلاً دوستای بازی" class="mt-1 w-full rounded-xl px-3 py-2 text-sm" />
+  </label>
+  <label class="block mb-3">
+    <span class="text-xs text-slate-400">ایموجی:</span>
+    <div id="newGroupEmojiGrid" class="grid grid-cols-8 gap-1.5 mt-1"></div>
+  </label>
+  <p class="text-xs text-slate-400 mb-2">اعضا:</p>
+  <div id="newGroupMembersList" class="mb-3 max-h-40 overflow-y-auto"></div>
+  <button id="createGroupBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 font-bold">ساخت ✨</button>
+</div>
+</div>
+
+<!-- Edit Message Modal -->
 <div id="editMsgModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:170">
 <div class="glass rounded-3xl p-5 w-full max-w-md pop-in">
   <div class="flex justify-between items-center mb-3">
     <h3 class="font-bold text-lg">ویرایش پیام</h3>
     <button id="closeEditMsgModal" class="text-slate-400 text-xl">✕</button>
   </div>
-  <textarea id="editMsgText" rows="4" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500 mb-3"></textarea>
+  <textarea id="editMsgText" rows="4" class="w-full rounded-xl px-3 py-2 text-sm mb-3"></textarea>
   <div class="flex gap-2">
     <button id="saveEditMsgBtn" class="flex-1 bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 font-bold">ذخیره</button>
     <button id="cancelEditMsgBtn" class="px-4 bg-slate-700 rounded-xl py-2.5 text-sm">لغو</button>
@@ -221,14 +242,14 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div>
 
-<!-- ===== Report Modal ===== -->
+<!-- Report Modal -->
 <div id="reportModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:170">
 <div class="glass rounded-3xl p-5 w-full max-w-md pop-in">
   <div class="flex justify-between items-center mb-3">
     <h3 class="font-bold text-lg">گزارش پیام</h3>
     <button id="closeReportModal" class="text-slate-400 text-xl">✕</button>
   </div>
-  <p class="text-xs text-slate-400 mb-3">دلیل گزارش رو انتخاب کن:</p>
+  <p class="text-xs text-slate-400 mb-3">دلیل گزارش:</p>
   <div id="reportReasons" class="space-y-2 mb-3"></div>
   <div class="flex gap-2">
     <button id="submitReportBtn" class="flex-1 bg-red-600 text-white rounded-xl py-2.5 font-bold disabled:opacity-40" disabled>ارسال گزارش</button>
@@ -237,7 +258,7 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div>
 
-<!-- ===== Edit Group/Channel Info Modal ===== -->
+<!-- Edit Chat Info Modal -->
 <div id="editChatInfoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:175">
 <div class="glass rounded-3xl p-5 w-full max-w-md pop-in" style="max-height:90dvh;overflow-y:auto">
   <div class="flex justify-between items-center mb-3">
@@ -246,16 +267,16 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
   </div>
   <label class="block mb-3">
     <span class="text-xs text-slate-400">اسم:</span>
-    <input id="editChatInfoName" type="text" maxlength="60" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" />
+    <input id="editChatInfoName" type="text" maxlength="60" class="mt-1 w-full rounded-xl px-3 py-2 text-sm" />
   </label>
   <label class="block mb-3">
-    <span class="text-xs text-slate-400">بیو (توضیحات):</span>
-    <textarea id="editChatInfoDesc" rows="3" maxlength="300" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500 resize-none" placeholder="درباره گروه/کانال..."></textarea>
+    <span class="text-xs text-slate-400">بیو:</span>
+    <textarea id="editChatInfoDesc" rows="3" maxlength="300" class="mt-1 w-full rounded-xl px-3 py-2 text-sm resize-none" placeholder="درباره گروه/کانال..."></textarea>
   </label>
   <label class="block mb-4">
     <span class="text-xs text-slate-400">عکس (لینک یا آپلود):</span>
     <div class="flex gap-2 mt-1">
-      <input id="editChatInfoAvatar" type="text" placeholder="https://..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" dir="ltr" />
+      <input id="editChatInfoAvatar" type="text" placeholder="https://..." class="flex-1 rounded-xl px-3 py-2 text-sm" dir="ltr" />
       <label class="bg-slate-700 text-white rounded-xl px-3 py-2 text-xs cursor-pointer flex items-center">📁
         <input id="editChatInfoAvatarFile" type="file" accept="image/*" class="hidden" />
       </label>
@@ -265,7 +286,7 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div>
 
-<!-- ===== Chat Info Panel (Members, Admins) ===== -->
+<!-- Chat Info Panel -->
 <div id="chatInfoPanel" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:165">
 <div class="glass rounded-3xl p-5 w-full max-w-md pop-in" style="max-height:90dvh;overflow-y:auto">
   <div class="flex justify-between items-center mb-3">
@@ -276,7 +297,7 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div>
 
-<!-- ===== Main App ===== -->
+<!-- Main App -->
 <div class="app-layout">
 <header class="app-header">
 <div class="flex items-center justify-between gap-3">
@@ -308,10 +329,8 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 <div id="moreMenu" class="hidden px-3 pb-2"><div class="glass rounded-2xl p-3"><div class="grid grid-cols-4 gap-2" id="moreGrid"></div></div></div>
 <div class="app-content">
 
-<!-- ===== AI Chat ===== -->
 <section id="tab-chat" class="tab-panel"><div id="moodBar" class="flex flex-wrap gap-1.5 justify-center py-1.5 px-3 flex-shrink-0"></div><div class="flex justify-end px-4 flex-shrink-0"><button id="clearChatBtn" class="text-[10px] text-slate-500 hover:text-red-400 px-2 py-1">🗑️ پاک کردن چت</button></div><main id="chat" class="flex-1 overflow-y-auto px-4 py-2 space-y-3" style="min-height:0"></main><div id="quickBar" class="flex gap-2 overflow-x-auto px-4 pb-1 hide-scrollbar flex-shrink-0"></div><footer class="p-2 pb-3 flex-shrink-0"><div class="glass rounded-2xl p-2 flex items-center gap-2"><button id="chatMicBtn" class="round-btn">🎙️</button><button id="chatImageBtn" class="round-btn">📷</button><input type="file" id="chatImageInput" accept="image/*" class="hidden" /><textarea id="input" rows="1" placeholder="بنویس..." class="flex-1 bg-transparent text-white text-sm px-3 py-2 outline-none resize-none placeholder:text-slate-500 leading-6 max-h-28"></textarea><button id="sendBtn" class="glow-btn bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl px-4 py-2.5 text-sm font-bold disabled:opacity-40">ارسال ✨</button></div></footer></section>
 
-<!-- ===== Messenger ===== -->
 <section id="tab-messenger" class="tab-panel hidden">
   <div id="messengerListView" class="flex flex-col" style="flex:1;min-height:0;padding:8px 12px 12px">
     <div class="flex items-center justify-between mb-3 flex-shrink-0">
@@ -323,10 +342,11 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
       </div>
     </div>
     <div id="myProfileChip" class="glass rounded-xl p-2 mb-3 flex items-center gap-2 cursor-pointer flex-shrink-0" style="display:none"></div>
-    <div class="flex gap-1.5 mb-3 flex-shrink-0">
-      <button class="msg-list-tab active text-xs px-3 py-1.5 rounded-full bg-cyan-600 text-white font-bold" data-mlist="public">🌍 عمومی</button>
-      <button class="msg-list-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 font-bold" data-mlist="groups">👥 گروه‌ها</button>
-      <button class="msg-list-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 font-bold" data-mlist="channels">📢 کانال‌ها</button>
+    <div class="flex gap-1.5 mb-3 flex-shrink-0 overflow-x-auto hide-scrollbar">
+      <button class="msg-list-tab active text-xs px-3 py-1.5 rounded-full bg-cyan-600 text-white font-bold whitespace-nowrap" data-mlist="public">🌍 عمومی</button>
+      <button class="msg-list-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 font-bold whitespace-nowrap" data-mlist="groups">👥 گروه‌ها</button>
+      <button class="msg-list-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 font-bold whitespace-nowrap" data-mlist="channels">📢 کانال‌ها</button>
+      <button class="msg-list-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 font-bold whitespace-nowrap" data-mlist="pv">💬 خصوصی</button>
     </div>
     <div id="messengerConversationsList" class="flex-1 overflow-y-auto" style="min-height:0"></div>
   </div>
@@ -351,9 +371,7 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
       <button id="cancelReplyBtn">✕</button>
     </div>
     <div id="messengerInputBar" class="flex items-center gap-1.5 mt-2 flex-shrink-0">
-      <button id="msgAttachBtn" class="round-btn" style="width:38px;height:38px;font-size:16px">📎</button>
       <button id="msgImageBtn" class="round-btn" style="width:38px;height:38px;font-size:16px">🖼️</button>
-      <button id="msgMicBtn" class="round-btn" style="width:38px;height:38px;font-size:16px">🎙️</button>
       <textarea id="messengerInput" rows="1" placeholder="پیام..." class="flex-1 bg-slate-800 border border-slate-700 rounded-2xl px-3 py-2 text-sm outline-none focus:border-cyan-500 resize-none max-h-24" maxlength="2000"></textarea>
       <button id="msgSendBtn" class="bg-gradient-to-l from-cyan-600 to-blue-600 text-white rounded-2xl px-3 py-2 text-sm font-bold disabled:opacity-40" style="min-width:46px">➤</button>
     </div>
@@ -396,21 +414,21 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 </div>
 </div></div></section>
 
-<section id="tab-download" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">⬇️ دانلود بازی</h2><div class="flex gap-2 mb-3"><input id="gameNameInput" type="text" placeholder="اسم بازی..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /><button id="findGameBtn" class="bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl px-4 py-2 text-sm font-bold">جستجو 🔍</button></div><div id="gameResult"></div></div></div></section>
+<section id="tab-download" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">⬇️ دانلود بازی</h2><div class="flex gap-2 mb-3"><input id="gameNameInput" type="text" placeholder="اسم بازی..." class="flex-1 rounded-xl px-3 py-2 text-sm" /><button id="findGameBtn" class="bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl px-4 py-2 text-sm font-bold">جستجو 🔍</button></div><div id="gameResult"></div></div></div></section>
 
-<section id="tab-riddle" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><div class="flex items-center justify-between mb-3"><h2 class="font-bold text-indigo-300">🧩 معما</h2><button id="newRiddleBtn" class="text-xs bg-indigo-600 px-3 py-1.5 rounded-full font-bold">جدید</button></div><div id="riddleText" class="text-sm leading-7 text-slate-200 min-h-[60px]">...</div><div class="mt-3 flex gap-2"><input id="riddleAnswer" type="text" placeholder="جوابت..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /><button id="checkRiddleBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">بررسی</button></div><div id="riddleFeedback" class="mt-2 text-sm min-h-[20px]"></div></div></div></section>
+<section id="tab-riddle" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><div class="flex items-center justify-between mb-3"><h2 class="font-bold text-indigo-300">🧩 معما</h2><button id="newRiddleBtn" class="text-xs bg-indigo-600 px-3 py-1.5 rounded-full font-bold">جدید</button></div><div id="riddleText" class="text-sm leading-7 text-slate-200 min-h-[60px]">...</div><div class="mt-3 flex gap-2"><input id="riddleAnswer" type="text" placeholder="جوابت..." class="flex-1 rounded-xl px-3 py-2 text-sm" /><button id="checkRiddleBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">بررسی</button></div><div id="riddleFeedback" class="mt-2 text-sm min-h-[20px]"></div></div></div></section>
 
-<section id="tab-lesson" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">📚 درس</h2><div class="flex gap-2"><input id="lessonTopic" type="text" placeholder="موضوع..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /><button id="teachBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">آموزش</button></div><div id="lessonArea" class="mt-3"></div></div></div></section>
+<section id="tab-lesson" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">📚 درس</h2><div class="flex gap-2"><input id="lessonTopic" type="text" placeholder="موضوع..." class="flex-1 rounded-xl px-3 py-2 text-sm" /><button id="teachBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">آموزش</button></div><div id="lessonArea" class="mt-3"></div></div></div></section>
 
-<section id="tab-code" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">💻 کد</h2><div class="flex gap-1.5 mb-3 overflow-x-auto hide-scrollbar"><button class="code-tab active text-xs px-3 py-1.5 rounded-full whitespace-nowrap" data-code="explain">📖 توضیح</button><button class="code-tab text-xs px-3 py-1.5 rounded-full whitespace-nowrap" data-code="debug">🐛 دیباگ</button><button class="code-tab text-xs px-3 py-1.5 rounded-full whitespace-nowrap" data-code="generate">✨ تولید</button></div><div id="codeInputArea"><div class="code-editor mb-2"><textarea id="codeInput" rows="6" placeholder="// کد..." spellcheck="false"></textarea></div></div><div id="codePromptArea" class="hidden mb-2"><input id="codePrompt" type="text" placeholder="دستور..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /></div><div class="flex gap-2"><button id="codeSubmitBtn" class="flex-1 bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 text-sm font-bold">اجرا ✨</button><button id="codeClearBtn" class="px-4 bg-slate-700 rounded-xl text-sm">پاک</button></div><div id="codeResult" class="mt-3"></div></div></div></section>
+<section id="tab-code" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">💻 کد</h2><div class="flex gap-1.5 mb-3 overflow-x-auto hide-scrollbar"><button class="code-tab active text-xs px-3 py-1.5 rounded-full whitespace-nowrap" data-code="explain">📖 توضیح</button><button class="code-tab text-xs px-3 py-1.5 rounded-full whitespace-nowrap" data-code="debug">🐛 دیباگ</button><button class="code-tab text-xs px-3 py-1.5 rounded-full whitespace-nowrap" data-code="generate">✨ تولید</button></div><div id="codeInputArea"><div class="code-editor mb-2"><textarea id="codeInput" rows="6" placeholder="// کد..." spellcheck="false"></textarea></div></div><div id="codePromptArea" class="hidden mb-2"><input id="codePrompt" type="text" placeholder="دستور..." class="w-full rounded-xl px-3 py-2 text-sm" /></div><div class="flex gap-2"><button id="codeSubmitBtn" class="flex-1 bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 text-sm font-bold">اجرا ✨</button><button id="codeClearBtn" class="px-4 bg-slate-700 rounded-xl text-sm">پاک</button></div><div id="codeResult" class="mt-3"></div></div></div></section>
 
-<section id="tab-lang" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">🌍 Language</h2><div class="mb-3 flex justify-center"><button id="langToggleBtn" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-bold">🇮🇷 فارسی</button></div><div id="langMain" class="hidden"><div class="flex gap-1.5 mb-3"><button class="lang-mode-tab active text-xs px-3 py-1.5 rounded-full bg-indigo-600 text-white" data-mode="chat">💬 Chat</button><button class="lang-mode-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-mode="grammar">✏️ Grammar</button><button class="lang-mode-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-mode="translate">🔄 Translate</button></div><div id="langChat" class="hidden"><div id="langMessages" class="space-y-2 mb-2 max-h-72 overflow-y-auto p-2 rounded-xl bg-slate-900/40"></div><div class="flex gap-2"><input id="langInput" type="text" placeholder="Message..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /><button id="langSendBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">Send</button></div></div><div id="langGrammar" class="hidden"><textarea id="grammarInput" rows="3" placeholder="Text..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none mb-2"></textarea><button id="grammarBtn" class="w-full bg-indigo-600 py-2 rounded-xl text-sm font-bold">Fix ✨</button><div id="grammarResult" class="mt-2"></div></div><div id="langTranslate" class="hidden"><div class="grid grid-cols-2 gap-2 mb-2"><select id="srcLang" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none"><option value="fa">فارسی</option><option value="en">English</option></select><select id="dstLang" class="bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none"><option value="en">English</option><option value="fa">فارسی</option></select></div><textarea id="transInput" rows="3" placeholder="متن..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none mb-2"></textarea><button id="transBtn" class="w-full bg-indigo-600 py-2 rounded-xl text-sm font-bold">Translate ✨</button><div id="transResult" class="lesson-block p-3 text-sm mt-2"></div></div><div class="text-center mt-3"><button id="backLangBtn" class="text-xs text-slate-400">← Back</button></div></div></div></div></section>
+<section id="tab-lang" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">🌍 Language</h2><div class="mb-3 flex justify-center"><button id="langToggleBtn" class="px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-bold">🇮🇷 فارسی</button></div><div id="langMain" class="hidden"><div class="flex gap-1.5 mb-3"><button class="lang-mode-tab active text-xs px-3 py-1.5 rounded-full bg-indigo-600 text-white" data-mode="chat">💬 Chat</button><button class="lang-mode-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-mode="grammar">✏️ Grammar</button><button class="lang-mode-tab text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-mode="translate">🔄 Translate</button></div><div id="langChat" class="hidden"><div id="langMessages" class="space-y-2 mb-2 max-h-72 overflow-y-auto p-2 rounded-xl bg-slate-900/40"></div><div class="flex gap-2"><input id="langInput" type="text" placeholder="Message..." class="flex-1 rounded-xl px-3 py-2 text-sm" /><button id="langSendBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">Send</button></div></div><div id="langGrammar" class="hidden"><textarea id="grammarInput" rows="3" placeholder="Text..." class="w-full rounded-xl px-3 py-2 text-sm mb-2"></textarea><button id="grammarBtn" class="w-full bg-indigo-600 py-2 rounded-xl text-sm font-bold">Fix ✨</button><div id="grammarResult" class="mt-2"></div></div><div id="langTranslate" class="hidden"><div class="grid grid-cols-2 gap-2 mb-2"><select id="srcLang" class="rounded-xl px-3 py-2 text-sm"><option value="fa">فارسی</option><option value="en">English</option></select><select id="dstLang" class="rounded-xl px-3 py-2 text-sm"><option value="en">English</option><option value="fa">فارسی</option></select></div><textarea id="transInput" rows="3" placeholder="متن..." class="w-full rounded-xl px-3 py-2 text-sm mb-2"></textarea><button id="transBtn" class="w-full bg-indigo-600 py-2 rounded-xl text-sm font-bold">Translate ✨</button><div id="transResult" class="lesson-block p-3 text-sm mt-2"></div></div><div class="text-center mt-3"><button id="backLangBtn" class="text-xs text-slate-400">← Back</button></div></div></div></div></section>
 
-<section id="tab-weather" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-3">🌤️ هوا</h2><div class="flex gap-2 mb-3"><input id="cityInput" type="text" placeholder="شهر..." class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /><button id="searchWeatherBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">جستجو</button></div><div id="weatherResult"><div class="text-center text-slate-400 py-6">...</div></div><div class="flex flex-wrap gap-1.5 mt-3"><button class="city-chip text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-city="تهران">تهران</button><button class="city-chip text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-city="اصفهان">اصفهان</button><button class="city-chip text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-city="مشهد">مشهد</button></div></div></div></section>
+<section id="tab-weather" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-3">🌤️ هوا</h2><div class="flex gap-2 mb-3"><input id="cityInput" type="text" placeholder="شهر..." class="flex-1 rounded-xl px-3 py-2 text-sm" /><button id="searchWeatherBtn" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">جستجو</button></div><div id="weatherResult"><div class="text-center text-slate-400 py-6">...</div></div><div class="flex flex-wrap gap-1.5 mt-3"><button class="city-chip text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-city="تهران">تهران</button><button class="city-chip text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-city="اصفهان">اصفهان</button><button class="city-chip text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-city="مشهد">مشهد</button></div></div></div></section>
 
 <section id="tab-vision" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">📸 عکس</h2><div class="grid grid-cols-2 gap-2 mb-3"><input id="visionFile" type="file" accept="image/*" class="w-full text-xs file:bg-indigo-600 file:border-0 file:rounded-lg file:px-2 file:py-2 file:text-white file:font-bold bg-slate-800 border border-slate-700 rounded-xl p-1" /><button id="takePhotoBtn" class="bg-cyan-600 text-white rounded-xl py-2 text-xs font-bold">📸 Camera</button></div><div id="visionPreview" class="hidden mb-3 text-center"><img id="visionImg" class="max-h-48 mx-auto rounded-xl border border-slate-700" /></div><div class="flex gap-1.5 mb-3"><button class="vision-mode active text-xs px-3 py-1.5 rounded-full bg-indigo-600 text-white" data-vmode="describe">🔍</button><button class="vision-mode text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-vmode="food">🍕</button><button class="vision-mode text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-vmode="text">📝</button></div><button id="visionBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 text-sm font-bold mb-3 disabled:opacity-40" disabled>تحلیل ✨</button><div id="visionResult" class="lesson-block p-3 text-sm min-h-[60px]"></div></div></div></section>
 
-<section id="tab-summarize" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">📄 خلاصه</h2><div class="flex gap-1.5 mb-3"><button class="sum-mode active text-xs px-3 py-1.5 rounded-full bg-indigo-600 text-white" data-smode="short">✏️</button><button class="sum-mode text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-smode="bullet">📌</button></div><textarea id="sumText" rows="6" placeholder="متن..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none mb-2"></textarea><button id="sumBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 text-sm font-bold mb-3">خلاصه ✨</button><div id="sumResult" class="lesson-block p-3 text-sm min-h-[60px]"></div></div></div></section>
+<section id="tab-summarize" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">📄 خلاصه</h2><div class="flex gap-1.5 mb-3"><button class="sum-mode active text-xs px-3 py-1.5 rounded-full bg-indigo-600 text-white" data-smode="short">✏️</button><button class="sum-mode text-xs px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700" data-smode="bullet">📌</button></div><textarea id="sumText" rows="6" placeholder="متن..." class="w-full rounded-xl px-3 py-2 text-sm mb-2"></textarea><button id="sumBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 text-sm font-bold mb-3">خلاصه ✨</button><div id="sumResult" class="lesson-block p-3 text-sm min-h-[60px]"></div></div></div></section>
 
 <section id="tab-voice" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4 text-center"><h2 class="font-bold text-indigo-300 mb-2">🎙️ گفتار به متن</h2><button id="recordBtn" class="w-24 h-24 rounded-full bg-gradient-to-br from-red-500 to-pink-600 text-white text-4xl mb-4 glow-btn">🎙️</button><p id="recordStatus" class="text-sm text-slate-400 mb-3">آماده</p><div id="voiceResult" class="lesson-block p-3 text-sm min-h-[60px] hidden"></div><div id="voiceActions" class="hidden mt-3 flex gap-2"><button id="voiceToChatBtn" class="flex-1 bg-indigo-600 py-2 rounded-xl text-sm font-bold">به چت</button><button id="voiceCopyBtn" class="px-4 bg-slate-700 rounded-xl text-sm">کپی</button></div></div></div></section>
 
@@ -418,19 +436,19 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 <div class="flex items-center justify-between mb-3"><h2 class="font-bold text-indigo-300">⏰ یادآورها</h2><button id="time12Btn" class="time12-toggle text-[10px] px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700">🕐 ۱۲ ساعته</button></div>
 <div class="clock-box mb-3"><div class="text-[11px] text-slate-400 mb-1">ساعت الان</div><div id="liveClock" class="text-2xl font-extrabold text-indigo-300" dir="ltr">--:--:--</div></div>
 <div class="glass rounded-xl p-3 mb-3 bg-slate-800/50"><div id="notifStatus" class="text-sm font-bold mb-2">...</div><button id="enableNotifBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2 text-sm font-bold">🔔 فعال‌سازی</button></div>
-<div class="glass rounded-xl p-3 mb-3"><input id="reminderText" type="text" placeholder="مثلاً: ورزش کنم" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none mb-2" /><input id="reminderTime" type="datetime-local" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none mb-2" /><button id="addReminderBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2 text-sm font-bold mb-2">افزودن ⏰</button><button id="testNotifBtn" class="w-full bg-purple-600 text-white rounded-xl py-2 text-xs font-bold">🧪 تست</button></div>
+<div class="glass rounded-xl p-3 mb-3"><input id="reminderText" type="text" placeholder="مثلاً: ورزش کنم" class="w-full rounded-xl px-3 py-2 text-sm mb-2" /><input id="reminderTime" type="datetime-local" class="w-full rounded-xl px-3 py-2 text-sm mb-2" /><button id="addReminderBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2 text-sm font-bold mb-2">افزودن ⏰</button><button id="testNotifBtn" class="w-full bg-purple-600 text-white rounded-xl py-2 text-xs font-bold">🧪 تست</button></div>
 <div id="reminderList" class="space-y-2"></div>
 </div></div></section>
 
 <section id="tab-pomodoro" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-6 text-center"><h2 class="font-bold text-indigo-300 mb-4">🍅 تمرکز</h2><div id="pomodoroDisplay" class="text-6xl font-extrabold text-indigo-300 mb-4">25:00</div><button id="pomodoroBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-3 text-base font-bold mb-2">🍅 شروع</button><button id="pomodoroResetBtn" class="text-xs text-slate-400">ریست</button></div></div></section>
 
-<section id="tab-websearch" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">🌐 جستجو</h2><div class="flex gap-2 mb-3"><input id="webSearchInput" type="text" placeholder="چی رو جستجو کنم؟" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /><button id="webSearchBtn" class="bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl px-4 py-2 text-sm font-bold">جستجو</button></div><div id="webSearchResult" class="lesson-block p-3 text-sm min-h-[60px]"></div></div></div></section>
+<section id="tab-websearch" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4"><h2 class="font-bold text-indigo-300 mb-2">🌐 جستجو</h2><div class="flex gap-2 mb-3"><input id="webSearchInput" type="text" placeholder="چی رو جستجو کنم؟" class="flex-1 rounded-xl px-3 py-2 text-sm" /><button id="webSearchBtn" class="bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl px-4 py-2 text-sm font-bold">جستجو</button></div><div id="webSearchResult" class="lesson-block p-3 text-sm min-h-[60px]"></div></div></div></section>
 
 <section id="tab-feedback" class="tab-panel hidden"><div class="tab-scroll"><div class="glass rounded-2xl p-4">
 <h2 class="font-bold text-indigo-300 mb-1">⭐ نظرها</h2>
 <div id="serverStatus" class="text-[11px] text-slate-400 mb-3"></div>
 <div class="text-center mb-4"><div id="starRating" class="flex justify-center gap-2 text-4xl mb-2"></div><p id="ratingLabel" class="text-sm text-slate-400">روی ستاره بزن</p></div>
-<textarea id="feedbackText" rows="4" placeholder="نظرت..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none mb-2"></textarea>
+<textarea id="feedbackText" rows="4" placeholder="نظرت..." class="w-full rounded-xl px-3 py-2 text-sm mb-2"></textarea>
 <button id="submitFeedbackBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 text-sm font-bold mb-2">ثبت نظر ✨</button>
 <button id="reloadFeedbackBtn" class="w-full bg-slate-700 text-white rounded-xl py-2 text-xs font-bold mb-4">🔄 به‌روزرسانی</button>
 <div class="border-t border-slate-700 pt-3"><div id="avgRating" class="text-center mb-3"></div><div id="feedbackList" class="space-y-2 max-h-64 overflow-y-auto"></div></div>
@@ -449,7 +467,7 @@ body.lang-en,body.lang-en button,body.lang-en input,body.lang-en textarea{font-f
 
 <div id="avatarModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:50"><div class="glass rounded-3xl p-5 w-full max-w-md pop-in"><div class="flex justify-between items-center mb-3"><h3 class="font-bold text-lg">آواتار</h3><button id="closeAvatar" class="text-slate-400 text-xl">✕</button></div><div id="emojiPicker" class="grid grid-cols-8 gap-2 mb-3"></div><label class="block"><span class="text-xs text-slate-400">آپلود:</span><input id="avatarFile" type="file" accept="image/*" class="mt-1 w-full text-xs file:bg-indigo-600 file:border-0 file:rounded-lg file:px-3 file:py-1.5 file:text-white file:font-bold" /></label><div class="mt-4 flex gap-2"><button id="saveAvatar" class="flex-1 bg-indigo-600 rounded-xl py-2 font-bold">ذخیره</button><button id="resetAvatar" class="px-3 bg-slate-700 rounded-xl py-2 text-sm">پیش‌فرض</button></div></div></div>
 
-<div id="settingsModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:50"><div class="glass rounded-3xl p-5 w-full max-w-md pop-in" style="max-height:90dvh;overflow-y:auto"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-lg">🎨 تنظیمات</h3><button id="closeSettings" class="text-slate-400 text-xl">✕</button></div><div class="mb-3"><p class="text-sm font-bold mb-2">تم</p><div id="themeGrid" class="grid grid-cols-4 gap-2"></div></div><div class="mb-3"><p class="text-sm font-bold mb-2">فونت فارسی</p><select id="faFontSelect" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none"><option value="'Vazirmatn'">وزیرمتن</option><option value="'Sahra'">صحرا</option><option value="'Sahel'">ساحل</option><option value="'Samim'">صمیم</option><option value="'Shabnam'">شبنم</option></select></div><div class="mb-3"><p class="text-sm font-bold mb-2">فونت خارجی</p><select id="enFontSelect" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none"><option value="'Poppins'">پاپینز</option><option value="'Dancing Script'">دست‌نویس</option></select></div><div class="mb-3"><p class="text-sm font-bold mb-2">اندازه فونت</p><input id="fontSlider" type="range" min="90" max="120" value="100" class="w-full accent-indigo-500" /><div class="text-xs text-slate-400 text-center" id="fontValue">۱۰۰٪</div></div><div class="mb-4"><p class="text-sm font-bold mb-2">زبان سایت</p><div class="grid grid-cols-2 gap-2"><button id="siteFaBtn" class="py-2 rounded-xl text-sm font-bold border border-slate-700 bg-slate-800">🇮🇷 فارسی</button><button id="siteEnBtn" class="py-2 rounded-xl text-sm font-bold border border-slate-700 bg-slate-800">🇺🇸 English</button></div></div><button id="saveSettings" class="w-full bg-indigo-600 rounded-xl py-2.5 font-bold">ذخیره</button></div></div>
+<div id="settingsModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4" style="z-index:50"><div class="glass rounded-3xl p-5 w-full max-w-md pop-in" style="max-height:90dvh;overflow-y:auto"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-lg">🎨 تنظیمات</h3><button id="closeSettings" class="text-slate-400 text-xl">✕</button></div><div class="mb-3"><p class="text-sm font-bold mb-2">تم</p><div id="themeGrid" class="grid grid-cols-4 gap-2"></div></div><div class="mb-3"><p class="text-sm font-bold mb-2">فونت فارسی</p><select id="faFontSelect" class="w-full rounded-xl px-3 py-2 text-sm"><option value="'Vazirmatn'">وزیرمتن</option><option value="'Sahra'">صحرا</option><option value="'Sahel'">ساحل</option><option value="'Samim'">صمیم</option><option value="'Shabnam'">شبنم</option></select></div><div class="mb-3"><p class="text-sm font-bold mb-2">فونت خارجی</p><select id="enFontSelect" class="w-full rounded-xl px-3 py-2 text-sm"><option value="'Poppins'">پاپینز</option><option value="'Dancing Script'">دست‌نویس</option></select></div><div class="mb-3"><p class="text-sm font-bold mb-2">اندازه فونت</p><input id="fontSlider" type="range" min="90" max="120" value="100" class="w-full accent-indigo-500" /><div class="text-xs text-slate-400 text-center" id="fontValue">۱۰۰٪</div></div><div class="mb-4"><p class="text-sm font-bold mb-2">زبان سایت</p><div class="grid grid-cols-2 gap-2"><button id="siteFaBtn" class="py-2 rounded-xl text-sm font-bold border border-slate-700 bg-slate-800">🇮🇷 فارسی</button><button id="siteEnBtn" class="py-2 rounded-xl text-sm font-bold border border-slate-700 bg-slate-800">🇺🇸 English</button></div></div><button id="saveSettings" class="w-full bg-indigo-600 rounded-xl py-2.5 font-bold">ذخیره</button></div></div>
 
 <script>
 const CONFIG={API_KEY:"sk-2rVec8YNjEnpG1eAVDTQbfpo4N0mSo7UgBTALRRdrEkQZsw6",API_URL:"https://api.gapgpt.app/v1/chat/completions",MODEL:"gpt-4o-mini",VISION_MODEL:"gpt-4o-mini",TEMPERATURE:0.85,MAX_TOKENS:800,WEATHER_URL:"https://api.open-meteo.com/v1/forecast"};
@@ -483,13 +501,12 @@ let siteLang=localStorage.getItem("hooshyar_site_lang")||"fa";
 let currentMood="neutral",history=[],isLoading=false,chatStore=[];
 let avatarData={type:"emoji",value:"🦊"};
 let settings={theme:"purple",fontScale:100,faFont:"'Vazirmatn'",enFont:"'Poppins'"};
-let stats={chats:0,riddles:0,games:0,photos:0,summaries:0,voices:0,lessons:0,codes:0,news:0,recipes:0,schools:0,feedback:0,donated:0,spins:0,publicChats:0,groupChats:0};
+let stats={chats:0,riddles:0,games:0,photos:0,summaries:0,voices:0,lessons:0,codes:0,news:0,recipes:0,schools:0,feedback:0,donated:0,spins:0,publicChats:0,groupChats:0,pvChats:0};
 let coins=0;
 let unlocks=[];
 let inventory=[];
 let achievements=[];let userRating=0,feedbacks=[];let reminders=[];
 
-/* ===== User Profile ===== */
 let myProfile={
   id:localStorage.getItem("hooshyar_my_id")||"",
   name:localStorage.getItem("hooshyar_my_name")||"",
@@ -497,22 +514,11 @@ let myProfile={
   userId:localStorage.getItem("hooshyar_user_id")||""
 };
 function hasProfile(){return !!(myProfile.id&&myProfile.name);}
-function saveProfile(){
-  localStorage.setItem("hooshyar_my_id",myProfile.id);
-  localStorage.setItem("hooshyar_my_name",myProfile.name);
-  localStorage.setItem("hooshyar_my_emoji",myProfile.emoji);
-}
+function saveProfile(){localStorage.setItem("hooshyar_my_id",myProfile.id);localStorage.setItem("hooshyar_my_name",myProfile.name);localStorage.setItem("hooshyar_my_emoji",myProfile.emoji);}
 function normalizeId(s){return (s||"").toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,20);}
-function validateId(v){
-  if(!v||v.length<3)return {ok:false,msg:"حداقل ۳ کاراکتر"};
-  if(!/^[a-z0-9_]+$/.test(v))return {ok:false,msg:"فقط a-z، 0-9 و _"};
-  return {ok:true};
-}
+function validateId(v){if(!v||v.length<3)return {ok:false,msg:"حداقل ۳ کاراکتر"};if(!/^[a-z0-9_]+$/.test(v))return {ok:false,msg:"فقط a-z، 0-9 و _"};return {ok:true};}
 
-/* ===== Messenger data ===== */
-let messengerConversations=[
-  {id:"public",type:"public",name:"هم‌گپ عمومی",emoji:"🌍",description:"",avatar:"",members:[],admins:[],ownerId:"system",createdAt:0}
-];
+let messengerConversations=[{id:"public",type:"public",name:"هم‌گپ عمومی",emoji:"🌍",description:"",avatar:"",members:[],admins:[],ownerId:"system",createdAt:0}];
 let messengerCurrentConvId="public";
 let messengerCurrentList="public";
 let messengerMessages={public:[]};
@@ -521,8 +527,10 @@ let messengerLastSend=0;
 let messengerReplyTo=null;
 let messengerEditingMsgId=null;
 let messengerReportMsgId=null;
+let pvCurrentPeerId=null;
+let pvMessages=[];
 
-const ACHIEVEMENTS=[{id:"first_chat",icon:"💬",name:"اولین کلمه",desc:"اولین پیام",check:s=>s.chats>=1},{id:"chatty",icon:"🗣️",name:"پرحرف",desc:"۱۰ پیام",check:s=>s.chats>=10},{id:"gamer",icon:"🎮",name:"گیمر",desc:"۳ بازی",check:s=>s.games>=3},{id:"chef",icon:"🍳",name:"آشپز",desc:"۳ دستور",check:s=>s.recipes>=3},{id:"news_reader",icon:"📰",name:"خبرخوان",desc:"۳ بار",check:s=>s.news>=3},{id:"critic",icon:"⭐",name:"منتقد",desc:"نظر",check:s=>s.feedback>=1},{id:"lucky",icon:"🎡",name:"خوش‌شانس",desc:"۱ بار گردونه",check:s=>s.spins>=1},{id:"rich",icon:"💰",name:"پولدار",desc:"۵۰۰ سکه",check:s=>coins>=500},{id:"social",icon:"👥",name:"اجتماعی",desc:"چت عمومی",check:s=>s.publicChats>=1},{id:"group_maker",icon:"👨‍👩‍👧",name:"گروه‌ساز",desc:"ساخت گروه",check:s=>s.groupChats>=1}];
+const ACHIEVEMENTS=[{id:"first_chat",icon:"💬",name:"اولین کلمه",desc:"اولین پیام",check:s=>s.chats>=1},{id:"chatty",icon:"🗣️",name:"پرحرف",desc:"۱۰ پیام",check:s=>s.chats>=10},{id:"gamer",icon:"🎮",name:"گیمر",desc:"۳ بازی",check:s=>s.games>=3},{id:"chef",icon:"🍳",name:"آشپز",desc:"۳ دستور",check:s=>s.recipes>=3},{id:"news_reader",icon:"📰",name:"خبرخوان",desc:"۳ بار",check:s=>s.news>=3},{id:"critic",icon:"⭐",name:"منتقد",desc:"نظر",check:s=>s.feedback>=1},{id:"lucky",icon:"🎡",name:"خوش‌شانس",desc:"۱ بار گردونه",check:s=>s.spins>=1},{id:"rich",icon:"💰",name:"پولدار",desc:"۵۰۰ سکه",check:s=>coins>=500},{id:"social",icon:"👥",name:"اجتماعی",desc:"چت عمومی",check:s=>s.publicChats>=1},{id:"group_maker",icon:"👨‍👩‍👧",name:"گروه‌ساز",desc:"ساخت گروه",check:s=>s.groupChats>=1},{id:"pv_master",icon:"💌",name:"پیام‌آور",desc:"چت خصوصی",check:s=>s.pvChats>=1}];
 
 const $=id=>document.getElementById(id);
 const chat=$("chat"),input=$("input"),sendBtn=$("sendBtn");
@@ -531,10 +539,8 @@ const avatarEmoji=$("avatarEmoji"),avatarImg=$("avatarImg"),avatarFace=$("avatar
 
 function isPersianText(t){return /[آ-ی۰-۹]/.test(t||"");}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function formatDateFa(d){try{if(!d)return "";const n=Number(d);const dt=new Date(isNaN(n)?d:n);if(isNaN(dt.getTime()))return "";return siteLang==="fa"?dt.toLocaleString("fa-IR"):dt.toLocaleString("en-US");}catch(e){return "";}}
 function setServerStatus(t,ok){const el=$("serverStatus");if(!el)return;el.textContent=t;el.className="text-[11px] mb-3 "+(ok===true?"text-green-400":ok===false?"text-red-400":"text-slate-400");}
 
-/* ===== Time utils ===== */
 let use12Hour=localStorage.getItem("hooshyar_12h")!=="false";
 function pad2(n){return String(n).padStart(2,"0");}
 function fmtTime12(d,withSeconds=true){const h=d.getHours(),m=d.getMinutes(),s=d.getSeconds();let hh=h%12;if(hh===0)hh=12;const ap=h<12?(siteLang==="fa"?"ق.ظ":"AM"):(siteLang==="fa"?"ب.ظ":"PM");let base=`${pad2(hh)}:${pad2(m)}`;if(withSeconds)base+=`:${pad2(s)}`;return `${base} ${ap}`;}
@@ -545,7 +551,6 @@ let liveClockTimer=null;
 function updateLiveClock(){const el=$("liveClock");if(!el)return;const d=new Date();el.textContent=use12Hour?fmtTime12(d,true):fmtTime24(d,true);}
 function startLiveClock(){updateLiveClock();if(liveClockTimer)clearInterval(liveClockTimer);liveClockTimer=setInterval(updateLiveClock,1000);}
 
-/* ===== Coins & Unlocks ===== */
 function loadProgress(){try{coins=parseInt(localStorage.getItem("hooshyar_coins")||"0",10)||0;}catch(e){coins=0;}try{unlocks=JSON.parse(localStorage.getItem("hooshyar_unlocks")||"[]");}catch(e){unlocks=[];}try{inventory=JSON.parse(localStorage.getItem("hooshyar_inventory")||"[]");}catch(e){inventory=[];}if(!Array.isArray(unlocks))unlocks=[];if(!Array.isArray(inventory))inventory=[];}
 function saveProgress(){localStorage.setItem("hooshyar_coins",String(coins));localStorage.setItem("hooshyar_unlocks",JSON.stringify(unlocks));localStorage.setItem("hooshyar_inventory",JSON.stringify(inventory));}
 function hasUnlock(id){return unlocks.includes(id);}
@@ -557,7 +562,6 @@ function addToInventory(prize){inventory.push({icon:prize.invIcon,iconEmoji:priz
 function applyUnlockVisuals(){const crown=$("avatarCrown");if(crown)crown.style.display=hasUnlock("avatar_crown")?"block":"none";renderThemeGrid();}
 function renderInventory(){const g=$("inventoryGrid"),empty=$("inventoryEmpty");if(!g)return;if(inventory.length===0){g.innerHTML="";if(empty)empty.classList.remove("hidden");return;}if(empty)empty.classList.add("hidden");g.innerHTML=inventory.slice(-12).reverse().map(it=>`<div class="inv-item rarity-${it.rarity}"><div class="inv-icon">${it.iconEmoji||"🎁"}</div><div class="text-[9px] mt-0.5">${escapeHtml(it.name)}</div></div>`).join("");}
 
-/* ===== Wheel ===== */
 const WHEEL_COOLDOWN_MS=12*60*60*1000;
 let wheelAngle=0,wheelSpinning=false;
 function wheelCanvasInit(){drawWheel(wheelAngle);}
@@ -571,62 +575,560 @@ function wheelSpin(){if(wheelSpinning)return;if(wheelRemainingMs()>0){showNotifB
 function wheelRevealPrize(p){const el=$("wheelResult");if(el){el.innerHTML=`<span class="text-3xl">${p.emoji}</span> <span class="rarity-${p.rarity}">${escapeHtml(p.label)}</span>`;el.classList.add("prize-flash");setTimeout(()=>el.classList.remove("prize-flash"),600);}if(p.type==="coins"){addCoins(p.value);addToInventory(p);showNotifBanner("🎉 بردی!",`${p.emoji} ${p.value} سکه`,{icon:p.emoji,duration:5000,color:p.color});}else if(p.type==="respin"){wheelSetLastSpin(0);addToInventory(p);showNotifBanner("🔄 شانس دوباره!","فوراً بچرخون",{icon:"🔄",duration:5000});updateWheelCountdown();}else if(p.type==="unlock"){const wasNew=!hasUnlock(p.unlockId);addUnlock(p.unlockId);addToInventory(p);if(p.unlockId==="avatar_crown")showNotifBanner("👑 تاج طلایی!",wasNew?"آواتارت تاج داره":"تکراری",{icon:"👑",duration:6000,color:"#f59e0b"});else if(p.unlockId==="theme_golden")showNotifBanner("🎨 تم طلایی!",wasNew?"آنلاک شد":"تکراری",{icon:"🎨",duration:6000,color:"#eab308"});else if(p.unlockId==="title_champion")showNotifBanner("🏆 قهرمان!",wasNew?"لقب گرفتی":"تکراری",{icon:"🏆",duration:6000,color:"#22c55e"});}playNotifSound();renderInventory();updateCoinsUI();}
 window.wheelSpin=wheelSpin;
 
-/* ===== Profile Setup ===== */
-function openProfileSetupIfNeeded(){if(hasProfile())return;const modal=$("profileSetupModal");if(!modal)return;modal.classList.remove("hidden");modal.classList.add("flex");const grid=$("profileSetupEmojiGrid");grid.innerHTML="";AVATAR_EMOJIS.forEach(e=>{const b=document.createElement("button");b.className="profile-emoji-btn"+(e===myProfile.emoji?" active":"");b.textContent=e;b.onclick=()=>{myProfile.emoji=e;$("profileSetupAvatar").textContent=e;grid.querySelectorAll(".profile-emoji-btn").forEach(x=>x.classList.toggle("active",x.textContent===e));};grid.appendChild(b);});$("profileSetupAvatar").textContent=myProfile.emoji;$("profileSetupName").value=myProfile.name||"";$("profileSetupId").value=myProfile.id||"";const st=$("profileSetupIdStatus");st.textContent="فقط حروف انگلیسی، عدد و _";st.className="text-[10px] mt-1 text-slate-500";$("profileSetupId").oninput=()=>{const v=normalizeId($("profileSetupId").value);$("profileSetupId").value=v;const r=validateId(v);st.textContent=r.ok?"✅ عالیه":"❌ "+(r.msg||"نامعتبر");st.className="text-[10px] mt-1 "+(r.ok?"text-green-400":"text-red-400");};$("profileSetupSubmit").onclick=()=>{const name=$("profileSetupName").value.trim();const id=normalizeId($("profileSetupId").value);if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}const r=validateId(id);if(!r.ok){showToast(r.msg||"آیدی نامعتبر","⚠️");return;}myProfile.name=name;myProfile.id=id;myProfile.emoji=myProfile.emoji||"🦊";if(!myProfile.userId){myProfile.userId="u_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);localStorage.setItem("hooshyar_user_id",myProfile.userId);}saveProfile();avatarData={type:"emoji",value:myProfile.emoji};saveAvatarData();renderAvatar();updateMyProfileUI();modal.classList.add("hidden");modal.classList.remove("flex");showToast("خوش اومدی "+myProfile.name+"! 🎉","✨");};}
-function updateMyProfileUI(){const line=$("myProfileLine");if(line&&hasProfile())line.textContent="@"+myProfile.id+" — "+myProfile.name;const chip=$("myProfileChip");if(chip&&hasProfile()){chip.style.display="flex";chip.innerHTML=`<div class="chat-list-avatar" style="width:36px;height:36px;font-size:18px">${escapeHtml(myProfile.emoji)}</div><div class="flex-1 min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(myProfile.name)}</div><div class="text-[10px] text-slate-400">@${escapeHtml(myProfile.id)}</div></div><div class="text-xs text-cyan-400">پروفایل ✏️</div>`;chip.onclick=openProfileEdit;}else if(chip)chip.style.display="none";}
-function openProfileEdit(){if(!hasProfile()){openProfileSetupIfNeeded();return;}const modal=$("profileModal");const body=$("profileModalBody");body.innerHTML=`<div class="profile-avatar-preview" id="editProfileAvatar">${escapeHtml(myProfile.emoji)}</div><div id="editProfileEmojiGrid" class="grid grid-cols-8 gap-1.5 mb-3"></div><label class="block mb-3"><span class="text-xs text-slate-400">اسم نمایشی:</span><input id="editProfileName" type="text" maxlength="20" value="${escapeHtml(myProfile.name)}" class="mt-1 w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" /></label><label class="block mb-4"><span class="text-xs text-slate-400">آیدی:</span><div class="mt-1 flex items-center gap-2"><span class="text-indigo-400 font-bold">@</span><input id="editProfileId" type="text" maxlength="20" value="${escapeHtml(myProfile.id)}" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm outline-none focus:border-indigo-500" dir="ltr" style="text-align:left" /></div><p id="editProfileIdStatus" class="text-[10px] mt-1 text-slate-500">فقط حروف انگلیسی، عدد و _</p></label><button id="saveProfileBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 font-bold">ذخیره</button>`;const grid=$("editProfileEmojiGrid");AVATAR_EMOJIS.forEach(e=>{const b=document.createElement("button");b.className="profile-emoji-btn"+(e===myProfile.emoji?" active":"");b.textContent=e;b.onclick=()=>{myProfile.emoji=e;$("editProfileAvatar").textContent=e;grid.querySelectorAll(".profile-emoji-btn").forEach(x=>x.classList.toggle("active",x.textContent===e));};grid.appendChild(b);});const st=$("editProfileIdStatus");$("editProfileId").oninput=()=>{const v=normalizeId($("editProfileId").value);$("editProfileId").value=v;const r=validateId(v);st.textContent=r.ok?"✅ عالیه":"❌ "+(r.msg||"");st.className="text-[10px] mt-1 "+(r.ok?"text-green-400":"text-red-400");};$("saveProfileBtn").onclick=()=>{const name=$("editProfileName").value.trim();const id=normalizeId($("editProfileId").value);if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}const r=validateId(id);if(!r.ok){showToast(r.msg||"آیدی نامعتبر","⚠️");return;}myProfile.name=name;myProfile.id=id;saveProfile();avatarData={type:"emoji",value:myProfile.emoji};saveAvatarData();renderAvatar();updateMyProfileUI();modal.classList.add("hidden");modal.classList.remove("flex");showToast("ذخیره شد ✅","✅");};modal.classList.remove("hidden");modal.classList.add("flex");}
+function closeAllModals() {
+    document.querySelectorAll('.fixed.inset-0').forEach(m => {
+        if(m.id !== 'profileSetupModal') {
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+    });
+}
 
-/* ===== Avatar ===== */
+function openProfileSetupIfNeeded(){
+  if(hasProfile())return;
+  closeAllModals();
+  
+  const modal=$("profileSetupModal");
+  if(!modal)return;
+  
+  modal.style.zIndex = "9999"; 
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+
+  const grid=$("profileSetupEmojiGrid");
+  grid.innerHTML="";
+  AVATAR_EMOJIS.forEach(e=>{
+      const b=document.createElement("button");
+      b.className="profile-emoji-btn"+(e===myProfile.emoji?" active":"");
+      b.textContent=e;
+      b.onclick=()=>{myProfile.emoji=e;$("profileSetupAvatar").textContent=e;grid.querySelectorAll(".profile-emoji-btn").forEach(x=>x.classList.toggle("active",x.textContent===e));};
+      grid.appendChild(b);
+  });
+  
+  $("profileSetupAvatar").textContent=myProfile.emoji||"🦊";
+  $("profileSetupName").value=myProfile.name||"";
+  $("profileSetupId").value=myProfile.id||"";
+  const st=$("profileSetupIdStatus");
+  st.textContent="فقط حروف انگلیسی، عدد و _";
+  st.className="text-[10px] mt-1 text-slate-500";
+  
+  $("profileSetupId").oninput=()=>{
+      const v=normalizeId($("profileSetupId").value);
+      $("profileSetupId").value=v;
+      const r=validateId(v);
+      st.textContent=r.ok?"✅ عالیه":"❌ "+(r.msg||"نامعتبر");
+      st.className="text-[10px] mt-1 "+(r.ok?"text-green-400":"text-red-400");
+  };
+  
+  $("profileSetupSubmit").onclick=()=>{
+      const name=$("profileSetupName").value.trim();
+      const id=normalizeId($("profileSetupId").value);
+      if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}
+      const r=validateId(id);
+      if(!r.ok){showToast(r.msg||"آیدی نامعتبر","⚠️");return;}
+      
+      myProfile.name=name;
+      myProfile.id=id;
+      myProfile.emoji=myProfile.emoji||"🦊";
+      if(!myProfile.userId){
+          myProfile.userId="u_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+          localStorage.setItem("hooshyar_user_id",myProfile.userId);
+      }
+      saveProfile();
+      avatarData={type:"emoji",value:myProfile.emoji};
+      saveAvatarData();
+      renderAvatar();
+      updateMyProfileUI();
+      
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      showToast("خوش اومدی "+myProfile.name+"! 🎉","✨");
+  };
+}
+
+function updateMyProfileUI(){const line=$("myProfileLine");if(line&&hasProfile())line.textContent="@"+myProfile.id+" — "+myProfile.name;const chip=$("myProfileChip");if(chip&&hasProfile()){chip.style.display="flex";chip.innerHTML=`<div class="chat-list-avatar" style="width:36px;height:36px;font-size:18px">${escapeHtml(myProfile.emoji)}</div><div class="flex-1 min-w-0"><div class="text-sm font-bold truncate">${escapeHtml(myProfile.name)}</div><div class="text-[10px] text-slate-400">@${escapeHtml(myProfile.id)}</div></div><div class="text-xs text-cyan-400">پروفایل ✏️</div>`;chip.onclick=openProfileEdit;}else if(chip)chip.style.display="none";}
+
+function openProfileEdit(){
+  if(!hasProfile()){openProfileSetupIfNeeded();return;}
+  closeAllModals();
+  const modal=$("profileModal");
+  const body=$("profileModalBody");
+  body.innerHTML=`<div class="profile-avatar-preview" id="editProfileAvatar">${escapeHtml(myProfile.emoji)}</div><div id="editProfileEmojiGrid" class="grid grid-cols-8 gap-1.5 mb-3"></div><label class="block mb-3"><span class="text-xs text-slate-400">اسم نمایشی:</span><input id="editProfileName" type="text" maxlength="20" value="${escapeHtml(myProfile.name)}" class="mt-1 w-full rounded-xl px-3 py-2 text-sm" /></label><label class="block mb-4"><span class="text-xs text-slate-400">آیدی:</span><div class="mt-1 flex items-center gap-2"><span class="text-indigo-400 font-bold">@</span><input id="editProfileId" type="text" maxlength="20" value="${escapeHtml(myProfile.id)}" class="flex-1 rounded-xl px-3 py-2 text-sm" dir="ltr" style="text-align:left" /></div><p id="editProfileIdStatus" class="text-[10px] mt-1 text-slate-500">فقط حروف انگلیسی، عدد و _</p></label><button id="saveProfileBtn" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 text-white rounded-xl py-2.5 font-bold">ذخیره</button>`;
+  const grid=$("editProfileEmojiGrid");
+  AVATAR_EMOJIS.forEach(e=>{const b=document.createElement("button");b.className="profile-emoji-btn"+(e===myProfile.emoji?" active":"");b.textContent=e;b.onclick=()=>{myProfile.emoji=e;$("editProfileAvatar").textContent=e;grid.querySelectorAll(".profile-emoji-btn").forEach(x=>x.classList.toggle("active",x.textContent===e));};grid.appendChild(b);});
+  const st=$("editProfileIdStatus");
+  $("editProfileId").oninput=()=>{const v=normalizeId($("editProfileId").value);$("editProfileId").value=v;const r=validateId(v);st.textContent=r.ok?"✅ عالیه":"❌ "+(r.msg||"");st.className="text-[10px] mt-1 "+(r.ok?"text-green-400":"text-red-400");};
+  $("saveProfileBtn").onclick=()=>{const name=$("editProfileName").value.trim();const id=normalizeId($("editProfileId").value);if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}const r=validateId(id);if(!r.ok){showToast(r.msg||"آیدی نامعتبر","⚠️");return;}myProfile.name=name;myProfile.id=id;saveProfile();avatarData={type:"emoji",value:myProfile.emoji};saveAvatarData();renderAvatar();updateMyProfileUI();modal.classList.add("hidden");modal.classList.remove("flex");showToast("ذخیره شد ✅","✅");};
+  modal.classList.remove("hidden");modal.classList.add("flex");
+}
+
+function openUserProfile(userId,name,emoji){
+  if(!userId)return;
+  if(userId===myProfile.userId){openProfileEdit();return;}
+  closeAllModals();
+  const modal=$("userProfileModal");
+  const body=$("userProfileBody");
+  body.innerHTML=`<div class="user-profile-card"><div class="user-profile-avatar">${escapeHtml(emoji||"👤")}</div><div class="user-profile-name">${escapeHtml(name||"ناشناس")}</div><div class="user-profile-id">@${escapeHtml(userId.slice(0,14))}...</div><button id="sendPvBtn" class="w-full bg-gradient-to-l from-cyan-600 to-blue-600 text-white rounded-xl py-2.5 font-bold mb-2">💬 ارسال پیام شخصی</button></div>`;
+  $("sendPvBtn").onclick=()=>{modal.classList.add("hidden");modal.classList.remove("flex");openPrivateChat(userId,name,emoji);};
+  modal.classList.remove("hidden");modal.classList.add("flex");
+}
+window.openUserProfile=openUserProfile;
+
 const EMOJIS=AVATAR_EMOJIS;
 function saveAvatarData(){try{localStorage.setItem("hooshyar_avatar",JSON.stringify(avatarData));}catch(e){}}
 function loadAvatarData(){try{const a=localStorage.getItem("hooshyar_avatar");if(a){const o=JSON.parse(a);if(o&&o.value)avatarData=o;}}catch(e){}}
 function renderAvatar(){avatarFace.className=`w-14 h-14 rounded-2xl flex items-center justify-center text-2xl bg-slate-800 border-2 overflow-hidden ${MOODS.find(x=>x.key===currentMood)?.color||"mood-neutral"}`;if(avatarData.type==="emoji"){avatarEmoji.classList.remove("hidden");avatarImg.classList.add("hidden");avatarEmoji.textContent=avatarData.value;}else{avatarEmoji.classList.add("hidden");avatarImg.classList.remove("hidden");avatarImg.src=avatarData.value;}const crown=$("avatarCrown");if(crown)crown.style.display=hasUnlock("avatar_crown")?"block":"none";}
 
-/* ===== Messenger Core ===== */
-function startMessengerPolling(){if(messengerPollTimer)clearInterval(messengerPollTimer);messengerPollTimer=setInterval(()=>{const tab=$("tab-messenger");if(!tab||tab.classList.contains("hidden"))return;if(document.hidden)return;if(!$("messengerConversationView").classList.contains("hidden"))loadMessengerMessages(messengerCurrentConvId,true);},15000);}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){const tab=$("tab-messenger");if(tab&&!tab.classList.contains("hidden")){if(!$("messengerConversationView").classList.contains("hidden"))loadMessengerMessages(messengerCurrentConvId,true);else renderMessengerList();}}});
-async function loadMessengerAll(){try{const full=await jsonbinGetFull();messengerConversations=[{id:"public",type:"public",name:"هم‌گپ عمومی",emoji:"🌍",description:"",avatar:"",members:[],admins:[],ownerId:"system",createdAt:0}];if(Array.isArray(full.groups))full.groups.forEach(g=>messengerConversations.push({...g,type:g.type||"group"}));if(Array.isArray(full.channels))full.channels.forEach(c=>messengerConversations.push({...c,type:"channel"}));messengerMessages={public:Array.isArray(full.publicMessages)?full.publicMessages:[]};if(full.groupMessages&&typeof full.groupMessages==="object")messengerMessages={...messengerMessages,...full.groupMessages};if(full.channelMessages&&typeof full.channelMessages==="object")messengerMessages={...messengerMessages,...full.channelMessages};renderMessengerList();if(!$("messengerConversationView").classList.contains("hidden"))renderMessengerMessages();}catch(e){console.error(e);showToast("اتصال به سرور برقرار نشد","⚠️");}}
-function renderMessengerList(){const list=$("messengerConversationsList");if(!list)return;const me=myProfile.userId;let convs=messengerConversations.filter(c=>c.type==="public"||(c.members&&c.members.includes(me)));if(messengerCurrentList==="groups")convs=convs.filter(c=>c.type==="group");else if(messengerCurrentList==="channels")convs=convs.filter(c=>c.type==="channel");else convs=convs.filter(c=>c.type==="public");if(!convs.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><p>هنوز چیزی نداری</p></div>';return;}list.innerHTML=convs.map(c=>{const msgs=messengerMessages[c.id]||[];const last=msgs[msgs.length-1];const preview=last?(last.deleted?"پیام حذف شد":last.text||(last.image?"🖼️ عکس":"")):"بدون پیام";const t=last?fmtMsgTime(last.date):"";const badge=c.type==="channel"?'<span class="badge-channel">کانال</span>':c.type==="group"?'<span class="text-[9px] text-purple-400">گروه</span>':"";return `<div class="chat-list-item" data-conv="${escapeHtml(c.id)}"><div class="chat-list-avatar">${escapeHtml(c.emoji||"👥")}</div><div class="chat-list-info"><div class="chat-list-name">${escapeHtml(c.name)} ${badge}</div><div class="chat-list-preview">${escapeHtml(preview.slice(0,40))}</div></div><div class="chat-list-meta">${t}</div></div>`;}).join("");list.querySelectorAll("[data-conv]").forEach(el=>{el.onclick=()=>openMessengerConversation(el.dataset.conv);});}
-function openMessengerConversation(convId){messengerCurrentConvId=convId;$("messengerListView").classList.add("hidden");$("messengerConversationView").classList.remove("hidden");const conv=messengerConversations.find(c=>c.id===convId);if(conv){$("convAvatar").textContent=conv.emoji||"👥";$("convName").textContent=conv.name;$("convStatus").textContent=conv.type==="public"?"عمومی — همه می‌بینن":conv.type==="channel"?"کانال — فقط ادمین‌ها می‌نویسن":conv.members.length+" عضو";}renderMessengerMessages();setTimeout(()=>{const el=$("messengerMessagesList");if(el)el.scrollTop=el.scrollHeight;},100);}
-function closeMessengerConversation(){$("messengerConversationView").classList.add("hidden");$("messengerListView").classList.remove("hidden");messengerReplyTo=null;updateReplyBar();renderMessengerList();}
+function pvKey(userA,userB){return [userA,userB].sort().join("_");}
+
+async function openPrivateChat(peerId,peerName,peerEmoji){
+  if(!hasProfile()){openProfileSetupIfNeeded();return;}
+  pvCurrentPeerId=peerId;
+  const key=pvKey(myProfile.userId,peerId);
+  switchTab("messenger");
+  $("messengerListView").classList.add("hidden");
+  $("messengerConversationView").classList.remove("hidden");
+  $("convAvatar").textContent=peerEmoji||"👤";
+  $("convName").textContent=peerName||"ناشناس";
+  $("convStatus").textContent="چت خصوصی";
+  $("convInfoBtn").onclick=()=>{}; 
+  $("messengerInput").placeholder="پیام خصوصی...";
+  $("msgSendBtn").onclick=sendPvMessage;
+  $("messengerInput").onkeydown=(e)=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendPvMessage();}};
+  try{
+    const full=await jsonbinGetFull();
+    if(!full.pvMessages)full.pvMessages={};
+    pvMessages=full.pvMessages[key]||[];
+    renderPvMessages();
+  }catch(e){pvMessages=[];renderPvMessages();}
+}
+window.openPrivateChat=openPrivateChat;
+
+function renderPvMessages(){
+  const list=$("messengerMessagesList");
+  if(!list)return;
+  if(!pvMessages.length){
+    list.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><p>شروع کن!</p></div>';
+    return;
+  }
+  list.innerHTML="";
+  pvMessages.forEach(m=>{
+    const isMe=m.userId===myProfile.userId;
+    const wrap=document.createElement("div");
+    wrap.className="chat-msg-wrap "+(isMe?"mine":"theirs");
+    const bubble=document.createElement("div");
+    bubble.className="chat-msg-bubble";
+    let inner="";
+    if(m.image)inner+=`<img src="${m.image}" class="msg-media" onerror="this.style.display='none'" />`;
+    if(m.text)inner+=`<div>${escapeHtml(m.text)}</div>`;
+    inner+=`<div class="chat-msg-meta"><span>${fmtMsgTime(m.date)}</span></div>`;
+    bubble.innerHTML=inner;
+    wrap.appendChild(bubble);
+    list.appendChild(wrap);
+  });
+  list.scrollTop=list.scrollHeight;
+}
+
+async function sendPvMessage(){
+  const text=$("messengerInput").value.trim();
+  if(!text||!pvCurrentPeerId)return;
+  try{
+    const full=await jsonbinGetFull();
+    if(!full.pvMessages)full.pvMessages={};
+    const key=pvKey(myProfile.userId,pvCurrentPeerId);
+    if(!full.pvMessages[key])full.pvMessages[key]=[];
+    const msg={
+      id:"pv_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+      userId:myProfile.userId,
+      name:myProfile.name,
+      emoji:myProfile.emoji,
+      text:text.slice(0,2000),
+      date:Date.now()
+    };
+    full.pvMessages[key].push(msg);
+    if(full.pvMessages[key].length>200)full.pvMessages[key]=full.pvMessages[key].slice(-200);
+    await jsonbinPutFull(full);
+    pvMessages=full.pvMessages[key];
+    $("messengerInput").value="";
+    renderPvMessages();
+    bumpStat("pvChats");
+  }catch(e){showToast("ارسال نشد: "+e.message,"⚠️");}
+}
+
+function startMessengerPolling(){if(messengerPollTimer)clearInterval(messengerPollTimer);messengerPollTimer=setInterval(()=>{const tab=$("tab-messenger");if(!tab||tab.classList.contains("hidden"))return;if(document.hidden)return;if(!$("messengerConversationView").classList.contains("hidden")){if(pvCurrentPeerId)loadPvMessages(pvCurrentPeerId,true);else loadMessengerMessages(messengerCurrentConvId,true);}},15000);}
+async function loadPvMessages(peerId,silent){try{const full=await jsonbinGetFull();if(!full.pvMessages)full.pvMessages={};const key=pvKey(myProfile.userId,peerId);pvMessages=full.pvMessages[key]||[];renderPvMessages();}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){const tab=$("tab-messenger");if(tab&&!tab.classList.contains("hidden")){if(!$("messengerConversationView").classList.contains("hidden")){if(pvCurrentPeerId)loadPvMessages(pvCurrentPeerId,true);else loadMessengerMessages(messengerCurrentConvId,true);}else renderMessengerList();}}});
+async function loadMessengerAll(){try{const full=await jsonbinGetFull();messengerConversations=[{id:"public",type:"public",name:"هم‌گپ عمومی",emoji:"🌍",description:"",avatar:"",members:[],admins:[],ownerId:"system",createdAt:0}];if(Array.isArray(full.groups))full.groups.forEach(g=>messengerConversations.push({...g,type:g.type||"group"}));if(Array.isArray(full.channels))full.channels.forEach(c=>messengerConversations.push({...c,type:"channel"}));messengerMessages={public:Array.isArray(full.publicMessages)?full.publicMessages:[]};if(full.groupMessages&&typeof full.groupMessages==="object")messengerMessages={...messengerMessages,...full.groupMessages};if(full.channelMessages&&typeof full.channelMessages==="object")messengerMessages={...messengerMessages,...full.channelMessages};renderMessengerList();if(!$("messengerConversationView").classList.contains("hidden")&&!pvCurrentPeerId)renderMessengerMessages();}catch(e){console.error(e);showToast("اتصال به سرور برقرار نشد","⚠️");}}
+async function loadMessengerMessages(convId,silent){try{const full=await jsonbinGetFull();messengerMessages={public:Array.isArray(full.publicMessages)?full.publicMessages:[]};if(full.groupMessages)messengerMessages={...messengerMessages,...full.groupMessages};if(full.channelMessages)messengerMessages={...messengerMessages,...full.channelMessages};if(messengerCurrentConvId===convId)renderMessengerMessages();}catch(e){}}
+
+function renderMessengerList(){
+  const list=$("messengerConversationsList");
+  if(!list)return;
+  const me=myProfile.userId;
+  let convs=[];
+  if(messengerCurrentList==="pv"){
+    const pvConvs=[];
+    Object.keys(messengerMessages||{}).forEach(()=>{});
+    list.innerHTML='<div class="empty-state"><div class="empty-icon">💌</div><p>برای شروع چت خصوصی، روی آواتار یک کاربر در گروه/کانال بزن</p></div>';
+    return;
+  }
+  convs=messengerConversations.filter(c=>c.type==="public"||(c.members&&c.members.includes(me)));
+  if(messengerCurrentList==="groups")convs=convs.filter(c=>c.type==="group");
+  else if(messengerCurrentList==="channels")convs=convs.filter(c=>c.type==="channel");
+  else convs=convs.filter(c=>c.type==="public");
+  if(!convs.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><p>هنوز چیزی نداری</p></div>';return;}
+  list.innerHTML=convs.map(c=>{
+    const msgs=messengerMessages[c.id]||[];
+    const last=msgs[msgs.length-1];
+    const preview=last?(last.deleted?"پیام حذف شد":last.text||(last.image?"🖼️ عکس":"")):"بدون پیام";
+    const t=last?fmtMsgTime(last.date):"";
+    const badge=c.type==="channel"?'<span class="badge-channel">کانال</span>':c.type==="group"?'<span class="text-[9px] text-purple-400">گروه</span>':"";
+    const avInner=c.avatar?`<img src="${c.avatar}" onerror="this.style.display='none'" />`:escapeHtml(c.emoji||"👥");
+    return `<div class="chat-list-item" data-conv="${escapeHtml(c.id)}"><div class="chat-list-avatar">${avInner}</div><div class="chat-list-info"><div class="chat-list-name">${escapeHtml(c.name)} ${badge}</div><div class="chat-list-preview">${escapeHtml(preview.slice(0,40))}</div></div><div class="chat-list-meta">${t}</div></div>`;
+  }).join("");
+  list.querySelectorAll("[data-conv]").forEach(el=>{el.onclick=()=>openMessengerConversation(el.dataset.conv);});
+}
+
+function openMessengerConversation(convId){
+  pvCurrentPeerId=null;
+  messengerCurrentConvId=convId;
+  $("messengerListView").classList.add("hidden");
+  $("messengerConversationView").classList.remove("hidden");
+  const conv=messengerConversations.find(c=>c.id===convId);
+  if(conv){
+    if(conv.avatar)$("convAvatar").innerHTML=`<img src="${conv.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.style.display='none'"/>`;
+    else $("convAvatar").textContent=conv.emoji||"👥";
+    $("convName").textContent=conv.name;
+    $("convStatus").textContent=conv.type==="public"?"عمومی — همه می‌بینن":conv.type==="channel"?"کانال — فقط ادمین‌ها می‌نویسن":conv.members.length+" عضو";
+  }
+  $("messengerInput").placeholder="پیام...";
+  $("msgSendBtn").onclick=sendMessengerMsg;
+  $("messengerInput").onkeydown=(e)=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessengerMsg();}};
+  $("convInfoBtn").onclick=()=>openChatInfoPanel(messengerCurrentConvId);
+  renderMessengerMessages();
+  setTimeout(()=>{const el=$("messengerMessagesList");if(el)el.scrollTop=el.scrollHeight;},100);
+}
+
+function closeMessengerConversation(){
+  pvCurrentPeerId=null;
+  pvMessages=[];
+  $("messengerConversationView").classList.add("hidden");
+  $("messengerListView").classList.remove("hidden");
+  messengerReplyTo=null;
+  updateReplyBar();
+  $("messengerInput").placeholder="پیام...";
+  $("msgSendBtn").onclick=sendMessengerMsg;
+  $("messengerInput").onkeydown=(e)=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessengerMsg();}};
+  renderMessengerList();
+}
+
 function isCurrentUserAdmin(convId){const conv=messengerConversations.find(c=>c.id===convId);if(!conv)return false;if(conv.ownerId===myProfile.userId)return true;return Array.isArray(conv.admins)&&conv.admins.includes(myProfile.userId);}
-function renderMessengerMessages(){const list=$("messengerMessagesList");if(!list)return;const msgs=messengerMessages[messengerCurrentConvId]||[];const conv=messengerConversations.find(c=>c.id===messengerCurrentConvId);const canPost=!conv||conv.type!=="channel"||isCurrentUserAdmin(messengerCurrentConvId);$("messengerInputBar").style.display=canPost?"flex":"none";if(!msgs.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><p>هنوز پیامی نیست</p></div>';return;}list.innerHTML="";msgs.forEach(m=>{const isMe=m.userId===myProfile.userId;const wrap=document.createElement("div");wrap.className="chat-msg-wrap "+(isMe?"mine":"theirs");wrap.dataset.id=m.id;const bubble=document.createElement("div");bubble.className="chat-msg-bubble";let inner="";if(m.replyTo){const replied=msgs.find(x=>x.id===m.replyTo);if(replied){inner+=`<div class="chat-msg-reply-preview"><div class="reply-name">${escapeHtml(replied.name||"ناشناس")}</div><div style="opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml((replied.text||"پیام").slice(0,40))}</div></div>`;}}if(m.deleted){inner+=`<span style="opacity:.5;font-style:italic">پیام حذف شد</span>`;}else{if(m.image)inner+=`<img src="${m.image}" class="msg-media" alt="image" onerror="this.style.display='none'" />`;if(m.text)inner+=`<div>${escapeHtml(m.text)}</div>`;}const edited=m.edited?"<span class='msg-edited'>(ویرایش شد)</span>":"";const time=fmtMsgTime(m.date);const name=isMe?"شما":(m.name||"ناشناس");const emoji=m.emoji||"👤";inner+=`<div class="chat-msg-meta"><span>${escapeHtml(emoji)}</span><span>${escapeHtml(name)}</span><span>${time}</span>${edited}</div>`;bubble.innerHTML=inner;const more=document.createElement("button");more.className="chat-msg-more";more.textContent="⋯";more.onclick=(e)=>{e.stopPropagation();openMsgMenu(m.id,wrap);};wrap.appendChild(bubble);wrap.appendChild(more);list.appendChild(wrap);});list.scrollTop=list.scrollHeight;}
+
+function renderMessengerMessages(){
+  const list=$("messengerMessagesList");
+  if(!list)return;
+  const msgs=messengerMessages[messengerCurrentConvId]||[];
+  const conv=messengerConversations.find(c=>c.id===messengerCurrentConvId);
+  const canPost=!conv||conv.type!=="channel"||isCurrentUserAdmin(messengerCurrentConvId);
+  $("messengerInputBar").style.display=canPost?"flex":"none";
+  if(!msgs.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><p>هنوز پیامی نیست</p></div>';return;}
+  list.innerHTML="";
+  msgs.forEach(m=>{
+    const isMe=m.userId===myProfile.userId;
+    const wrap=document.createElement("div");
+    wrap.className="chat-msg-wrap "+(isMe?"mine":"theirs");
+    wrap.dataset.id=m.id;
+    const av=document.createElement("div");
+    av.className="chat-msg-avatar";
+    if(m.emoji)av.innerHTML=escapeHtml(m.emoji);else av.textContent="👤";
+    av.onclick=()=>openUserProfile(m.userId,m.name,m.emoji);
+    const bubble=document.createElement("div");
+    bubble.className="chat-msg-bubble";
+    let inner="";
+    if(!isMe){
+      inner+=`<div class="chat-msg-name" onclick="openUserProfile('${escapeHtml(m.userId)}','${escapeHtml(m.name||"")}','${escapeHtml(m.emoji||"👤")}')">${escapeHtml(m.name||"ناشناس")}</div>`;
+    }
+    if(m.replyTo){
+      const replied=msgs.find(x=>x.id===m.replyTo);
+      if(replied){inner+=`<div class="chat-msg-reply-preview"><div class="reply-name">${escapeHtml(replied.name||"ناشناس")}</div><div style="opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml((replied.text||"پیام").slice(0,40))}</div></div>`;}
+    }
+    if(m.deleted){inner+=`<span style="opacity:.5;font-style:italic">پیام حذف شد</span>`;}
+    else{
+      if(m.image)inner+=`<img src="${m.image}" class="msg-media" onerror="this.style.display='none'" />`;
+      if(m.text)inner+=`<div>${escapeHtml(m.text)}</div>`;
+    }
+    const edited=m.edited?"<span class='msg-edited'>(ویرایش شد)</span>":"";
+    inner+=`<div class="chat-msg-meta"><span>${fmtMsgTime(m.date)}</span>${edited}</div>`;
+    bubble.innerHTML=inner;
+    const more=document.createElement("button");
+    more.className="chat-msg-more";
+    more.textContent="⋯";
+    more.onclick=(e)=>{e.stopPropagation();openMsgMenu(m.id,wrap);};
+    wrap.appendChild(av);
+    wrap.appendChild(bubble);
+    wrap.appendChild(more);
+    list.appendChild(wrap);
+  });
+  list.scrollTop=list.scrollHeight;
+}
+
 function openMsgMenu(msgId,wrapEl){document.querySelectorAll(".chat-msg-menu").forEach(el=>el.remove());const msgs=messengerMessages[messengerCurrentConvId]||[];const m=msgs.find(x=>x.id===msgId);if(!m)return;const isMe=m.userId===myProfile.userId;const menu=document.createElement("div");menu.className="chat-msg-menu";let items=`<button data-act="reply">↩️ پاسخ</button>`;if(!m.deleted&&isMe){if(m.text&&!m.image)items+=`<button data-act="edit">✏️ ویرایش</button>`;items+=`<button data-act="delete" class="danger">🗑️ حذف</button>`;}if(!m.deleted&&!isMe)items+=`<button data-act="report" class="danger">🚩 گزارش</button>`;menu.innerHTML=items;document.body.appendChild(menu);const rect=wrapEl.getBoundingClientRect();menu.style.top=Math.min(rect.bottom+4,window.innerHeight-200)+"px";menu.style.left=Math.max(8,Math.min(rect.left,window.innerWidth-160))+"px";menu.querySelectorAll("[data-act]").forEach(b=>{b.onclick=()=>{const act=b.dataset.act;menu.remove();if(act==="reply"){messengerReplyTo={id:m.id,name:m.name,text:m.text||(m.image?"🖼️":"پیام")};updateReplyBar();$("messengerInput").focus();}else if(act==="edit"){messengerEditingMsgId=m.id;$("editMsgText").value=m.text||"";$("editMsgModal").classList.remove("hidden");$("editMsgModal").classList.add("flex");}else if(act==="delete"){if(confirm("پیام حذف بشه؟"))deleteMessengerMsg(m.id);}else if(act==="report"){openReportModal(m.id);}};});setTimeout(()=>{document.addEventListener("click",function h(){menu.remove();document.removeEventListener("click",h);},{once:true});},100);}
 function updateReplyBar(){const bar=$("replyBar");if(!bar)return;if(!messengerReplyTo){bar.classList.add("hidden");return;}bar.classList.remove("hidden");$("replyBarName").textContent=messengerReplyTo.name||"";$("replyBarContent").textContent=messengerReplyTo.text||"";}
-async function sendMessengerMsg(){const text=$("messengerInput").value.trim();if(!text)return;if(!hasProfile()){openProfileSetupIfNeeded();return;}if(Date.now()-messengerLastSend<1500){showToast("کمی صبر کن","⏳");return;}const btn=$("msgSendBtn");if(btn)btn.disabled=true;try{const full=await jsonbinGetFull();if(!Array.isArray(full.publicMessages))full.publicMessages=[];if(!Array.isArray(full.groupMessages))full.groupMessages={};if(!Array.isArray(full.channelMessages))full.channelMessages={};const msg={id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),userId:myProfile.userId,name:myProfile.name,emoji:myProfile.emoji,text:text.slice(0,2000),date:Date.now(),replyTo:messengerReplyTo?messengerReplyTo.id:null};const conv=messengerConversations.find(c=>c.id===messengerCurrentConvId);if(conv&&conv.type==="channel"&&!isCurrentUserAdmin(messengerCurrentConvId)){showToast("فقط ادمین‌ها می‌تونن پیام بفرستن","⚠️");return;}if(messengerCurrentConvId==="public"){full.publicMessages.push(msg);if(full.publicMessages.length>200)full.publicMessages=full.publicMessages.slice(-200);}else if(conv&&conv.type==="channel"){if(!full.channelMessages[messengerCurrentConvId])full.channelMessages[messengerCurrentConvId]=[];full.channelMessages[messengerCurrentConvId].push(msg);if(full.channelMessages[messengerCurrentConvId].length>300)full.channelMessages[messengerCurrentConvId]=full.channelMessages[messengerCurrentConvId].slice(-300);}else{if(!full.groupMessages[messengerCurrentConvId])full.groupMessages[messengerCurrentConvId]=[];full.groupMessages[messengerCurrentConvId].push(msg);if(full.groupMessages[messengerCurrentConvId].length>300)full.groupMessages[messengerCurrentConvId]=full.groupMessages[messengerCurrentConvId].slice(-300);}await jsonbinPutFull(full);messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});$("messengerInput").value="";$("messengerInput").style.height="auto";messengerReplyTo=null;updateReplyBar();messengerLastSend=Date.now();renderMessengerMessages();bumpStat(messengerCurrentConvId==="public"?"publicChats":"groupChats");}catch(e){showToast("ارسال نشد: "+e.message,"⚠️");}finally{if(btn)btn.disabled=false;}}
-async function sendMessengerMedia(kind,dataUrl){if(!hasProfile()){openProfileSetupIfNeeded();return;}try{const full=await jsonbinGetFull();if(!Array.isArray(full.publicMessages))full.publicMessages=[];if(!Array.isArray(full.groupMessages))full.groupMessages={};if(!Array.isArray(full.channelMessages))full.channelMessages={};const msg={id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),userId:myProfile.userId,name:myProfile.name,emoji:myProfile.emoji,date:Date.now(),replyTo:messengerReplyTo?messengerReplyTo.id:null};if(kind==="image")msg.image=dataUrl;const conv=messengerConversations.find(c=>c.id===messengerCurrentConvId);if(conv&&conv.type==="channel"&&!isCurrentUserAdmin(messengerCurrentConvId)){showToast("فقط ادمین‌ها","⚠️");return;}if(messengerCurrentConvId==="public"){full.publicMessages.push(msg);}else if(conv&&conv.type==="channel"){if(!full.channelMessages[messengerCurrentConvId])full.channelMessages[messengerCurrentConvId]=[];full.channelMessages[messengerCurrentConvId].push(msg);}else{if(!full.groupMessages[messengerCurrentConvId])full.groupMessages[messengerCurrentConvId]=[];full.groupMessages[messengerCurrentConvId].push(msg);}await jsonbinPutFull(full);messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});messengerReplyTo=null;updateReplyBar();renderMessengerMessages();showToast("ارسال شد ✅","✅");}catch(e){showToast("ارسال نشد: "+e.message,"⚠️");}}
-async function deleteMessengerMsg(msgId){try{const full=await jsonbinGetFull();const mark=(arr)=>{if(!Array.isArray(arr))return;arr.forEach(m=>{if(m.id===msgId&&m.userId===myProfile.userId){m.deleted=true;m.text="";m.image=null;}});};if(messengerCurrentConvId==="public")mark(full.publicMessages);else if(full.groupMessages)mark(full.groupMessages[messengerCurrentConvId]);if(full.channelMessages)mark(full.channelMessages[messengerCurrentConvId]);await jsonbinPutFull(full);messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});renderMessengerMessages();}catch(e){showToast("حذف نشد: "+e.message,"⚠️");}}
-async function saveEditedMsg(){const id=messengerEditingMsgId;const text=$("editMsgText").value.trim();if(!id)return;try{const full=await jsonbinGetFull();const edit=(arr)=>{if(!Array.isArray(arr))return;arr.forEach(m=>{if(m.id===id&&m.userId===myProfile.userId){m.text=text.slice(0,2000);m.edited=true;}});};if(messengerCurrentConvId==="public")edit(full.publicMessages);else if(full.groupMessages)edit(full.groupMessages[messengerCurrentConvId]);if(full.channelMessages)edit(full.channelMessages[messengerCurrentConvId]);await jsonbinPutFull(full);messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});$("editMsgModal").classList.add("hidden");$("editMsgModal").classList.remove("flex");messengerEditingMsgId=null;renderMessengerMessages();showToast("ویرایش شد ✅","✅");}catch(e){showToast("ویرایش نشد: "+e.message,"⚠️");}}
+
+async function sendMessengerMsg(){
+  const text=$("messengerInput").value.trim();
+  if(!text)return;
+  if(!hasProfile()){openProfileSetupIfNeeded();return;}
+  if(Date.now()-messengerLastSend<1500){showToast("کمی صبر کن","⏳");return;}
+  const btn=$("msgSendBtn");
+  if(btn)btn.disabled=true;
+  try{
+    const full=await jsonbinGetFull();
+    if(!Array.isArray(full.publicMessages))full.publicMessages=[];
+    if(!Array.isArray(full.groupMessages))full.groupMessages={};
+    if(!Array.isArray(full.channelMessages))full.channelMessages={};
+    const msg={id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),userId:myProfile.userId,name:myProfile.name,emoji:myProfile.emoji,text:text.slice(0,2000),date:Date.now(),replyTo:messengerReplyTo?messengerReplyTo.id:null};
+    const conv=messengerConversations.find(c=>c.id===messengerCurrentConvId);
+    if(conv&&conv.type==="channel"&&!isCurrentUserAdmin(messengerCurrentConvId)){showToast("فقط ادمین‌ها","⚠️");return;}
+    if(messengerCurrentConvId==="public"){full.publicMessages.push(msg);if(full.publicMessages.length>200)full.publicMessages=full.publicMessages.slice(-200);}
+    else if(conv&&conv.type==="channel"){if(!full.channelMessages[messengerCurrentConvId])full.channelMessages[messengerCurrentConvId]=[];full.channelMessages[messengerCurrentConvId].push(msg);}
+    else{if(!full.groupMessages[messengerCurrentConvId])full.groupMessages[messengerCurrentConvId]=[];full.groupMessages[messengerCurrentConvId].push(msg);}
+    await jsonbinPutFull(full);
+    messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});
+    $("messengerInput").value="";
+    $("messengerInput").style.height="auto";
+    messengerReplyTo=null;
+    updateReplyBar();
+    messengerLastSend=Date.now();
+    renderMessengerMessages();
+    bumpStat(messengerCurrentConvId==="public"?"publicChats":"groupChats");
+  }catch(e){showToast("ارسال نشد: "+e.message,"⚠️");}
+  finally{if(btn)btn.disabled=false;}
+}
+
+async function sendMessengerMedia(kind,dataUrl){
+  if(!hasProfile()){openProfileSetupIfNeeded();return;}
+  try{
+    const full=await jsonbinGetFull();
+    if(!Array.isArray(full.publicMessages))full.publicMessages=[];
+    if(!Array.isArray(full.groupMessages))full.groupMessages={};
+    if(!Array.isArray(full.channelMessages))full.channelMessages={};
+    const msg={id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),userId:myProfile.userId,name:myProfile.name,emoji:myProfile.emoji,date:Date.now(),replyTo:messengerReplyTo?messengerReplyTo.id:null};
+    if(kind==="image")msg.image=dataUrl;
+    const conv=messengerConversations.find(c=>c.id===messengerCurrentConvId);
+    if(conv&&conv.type==="channel"&&!isCurrentUserAdmin(messengerCurrentConvId)){showToast("فقط ادمین‌ها","⚠️");return;}
+    if(messengerCurrentConvId==="public")full.publicMessages.push(msg);
+    else if(conv&&conv.type==="channel"){if(!full.channelMessages[messengerCurrentConvId])full.channelMessages[messengerCurrentConvId]=[];full.channelMessages[messengerCurrentConvId].push(msg);}
+    else{if(!full.groupMessages[messengerCurrentConvId])full.groupMessages[messengerCurrentConvId]=[];full.groupMessages[messengerCurrentConvId].push(msg);}
+    await jsonbinPutFull(full);
+    messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});
+    messengerReplyTo=null;updateReplyBar();renderMessengerMessages();showToast("ارسال شد ✅","✅");
+  }catch(e){showToast("ارسال نشد: "+e.message,"⚠️");}
+}
+
+async function deleteMessengerMsg(msgId){
+  try{
+    const full=await jsonbinGetFull();
+    const mark=(arr)=>{if(!Array.isArray(arr))return;arr.forEach(m=>{if(m.id===msgId&&m.userId===myProfile.userId){m.deleted=true;m.text="";m.image=null;}});};
+    if(messengerCurrentConvId==="public")mark(full.publicMessages);
+    else if(full.groupMessages)mark(full.groupMessages[messengerCurrentConvId]);
+    if(full.channelMessages)mark(full.channelMessages[messengerCurrentConvId]);
+    await jsonbinPutFull(full);
+    messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});
+    renderMessengerMessages();
+  }catch(e){showToast("حذف نشد: "+e.message,"⚠️");}
+}
+
+async function saveEditedMsg(){
+  const id=messengerEditingMsgId;
+  const text=$("editMsgText").value.trim();
+  if(!id)return;
+  try{
+    const full=await jsonbinGetFull();
+    const edit=(arr)=>{if(!Array.isArray(arr))return;arr.forEach(m=>{if(m.id===id&&m.userId===myProfile.userId){m.text=text.slice(0,2000);m.edited=true;}});};
+    if(messengerCurrentConvId==="public")edit(full.publicMessages);
+    else if(full.groupMessages)edit(full.groupMessages[messengerCurrentConvId]);
+    if(full.channelMessages)edit(full.channelMessages[messengerCurrentConvId]);
+    await jsonbinPutFull(full);
+    messengerMessages=Object.assign({},messengerMessages,{public:full.publicMessages||[],...(full.groupMessages||{}),...(full.channelMessages||{})});
+    $("editMsgModal").classList.add("hidden");
+    $("editMsgModal").classList.remove("flex");
+    messengerEditingMsgId=null;
+    renderMessengerMessages();
+    showToast("ویرایش شد ✅","✅");
+  }catch(e){showToast("ویرایش نشد: "+e.message,"⚠️");}
+}
+
 function openReportModal(msgId){messengerReportMsgId=msgId;const reasons=[{k:"spam",label:"اسپم"},{k:"abuse",label:"توهین"},{k:"inappropriate",label:"محتوای نامناسب"},{k:"other",label:"سایر"}];const box=$("reportReasons");box.innerHTML=reasons.map(r=>`<label class="flex items-center gap-2 p-2 rounded-lg bg-slate-800/60 cursor-pointer"><input type="radio" name="reportReason" value="${r.k}" /> ${r.label}</label>`).join("");$("submitReportBtn").disabled=true;box.querySelectorAll("input").forEach(inp=>{inp.onchange=()=>{$("submitReportBtn").disabled=false;};});$("reportModal").classList.remove("hidden");$("reportModal").classList.add("flex");}
-async function submitReport(){const sel=document.querySelector('input[name="reportReason"]:checked');if(!sel)return;const reason=sel.value;try{const full=await jsonbinGetFull();if(!Array.isArray(full.reports))full.reports=[];full.reports.push({msgId:messengerReportMsgId,reason,reporter:myProfile.userId,convId:messengerCurrentConvId,date:Date.now()});if(full.reports.length>500)full.reports=full.reports.slice(-500);await jsonbinPutFull(full);$("reportModal").classList.add("hidden");$("reportModal").classList.remove("flex");showToast("گزارش ثبت شد. ممنون 🙏","✅");}catch(e){showToast("ثبت نشد: "+e.message,"⚠️");}}
+async function submitReport(){const sel=document.querySelector('input[name="reportReason"]:checked');if(!sel)return;const reason=sel.value;try{const full=await jsonbinGetFull();if(!Array.isArray(full.reports))full.reports=[];full.reports.push({msgId:messengerReportMsgId,reason,reporter:myProfile.userId,convId:messengerCurrentConvId,date:Date.now()});if(full.reports.length>500)full.reports=full.reports.slice(-500);await jsonbinPutFull(full);$("reportModal").classList.add("hidden");$("reportModal").classList.remove("flex");showToast("گزارش ثبت شد 🙏","✅");}catch(e){showToast("ثبت نشد: "+e.message,"⚠️");}}
 
-/* ===== New Group / Channel ===== */
-function openNewGroupModal(isChannel){if(!hasProfile()){openProfileSetupIfNeeded();return;}const modal=$("newGroupModal");$("newGroupModal").querySelector("h3").textContent=isChannel?"📢 ساخت کانال جدید":"👥 ساخت گروه جدید";const eGrid=$("newGroupEmojiGrid");eGrid.innerHTML="";const emojis=isChannel?["📢","📣","🎯","🎪","🌟","🔥","💜","📚","🎮","🚀"]:GROUP_EMOJIS;emojis.forEach(e=>{const b=document.createElement("button");b.className="profile-emoji-btn"+(e===(isChannel?"📢":"👥")?" active":"");b.textContent=e;b.onclick=()=>{eGrid.querySelectorAll(".profile-emoji-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");modal.dataset.emoji=e;};eGrid.appendChild(b);});modal.dataset.emoji=isChannel?"📢":"👥";modal.dataset.isChannel=isChannel?"1":"0";$("newGroupName").value="";$("newGroupMembersList").innerHTML="<div class='text-xs text-slate-400 text-center'>فقط تو توی "+(isChannel?"کانال":"گروه")+"ی</div>";modal.classList.remove("hidden");modal.classList.add("flex");}
-async function createGroup(){const name=$("newGroupName").value.trim();if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}const modal=$("newGroupModal");const emoji=modal.dataset.emoji||"👥";const isChannel=modal.dataset.isChannel==="1";try{const full=await jsonbinGetFull();const id=(isChannel?"c_":"g_")+Date.now()+"_"+Math.random().toString(36).slice(2,6);const chatObj={id,type:isChannel?"channel":"group",name:name.slice(0,60),emoji,description:"",avatar:"",members:[myProfile.userId],admins:isChannel?[myProfile.userId]:[],ownerId:myProfile.userId,createdAt:Date.now()};if(isChannel){if(!Array.isArray(full.channels))full.channels=[];full.channels.push(chatObj);if(!full.channelMessages)full.channelMessages={};full.channelMessages[id]=[];}else{if(!Array.isArray(full.groups))full.groups=[];full.groups.push(chatObj);if(!full.groupMessages)full.groupMessages={};full.groupMessages[id]=[];}await jsonbinPutFull(full);messengerConversations.push({...chatObj,type:isChannel?"channel":"group"});messengerMessages[id]=[];$("newGroupModal").classList.add("hidden");$("newGroupModal").classList.remove("flex");showToast((isChannel?"کانال":"گروه")+" ساخته شد 🎉","✅");bumpStat("groupChats");messengerCurrentList=isChannel?"channels":"groups";document.querySelectorAll(".msg-list-tab").forEach(b=>{const isActive=b.dataset.mlist===messengerCurrentList;b.classList.toggle("active",isActive);b.classList.toggle("bg-cyan-600",isActive);b.classList.toggle("text-white",isActive);});renderMessengerList();openMessengerConversation(id);}catch(e){showToast("ساخت نشد: "+e.message,"⚠️");}}
+/* ===== FIX: Create Group/Channel ===== */
+function openNewGroupModal(isChannel){
+  if(!hasProfile()){openProfileSetupIfNeeded();return;}
+  closeAllModals();
+  
+  const modal=$("newGroupModal");
+  $("newGroupModalTitle").textContent=isChannel?"📢 ساخت کانال جدید":"👥 ساخت گروه جدید";
+  const eGrid=$("newGroupEmojiGrid");
+  eGrid.innerHTML="";
+  const emojis=isChannel?["📢","📣","🎯","🎪","🌟","🔥","💜","📚","🎮","🚀"]:GROUP_EMOJIS;
+  emojis.forEach(e=>{const b=document.createElement("button");b.className="profile-emoji-btn"+(e===(isChannel?"📢":"👥")?" active":"");b.textContent=e;b.onclick=()=>{eGrid.querySelectorAll(".profile-emoji-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");modal.dataset.emoji=e;};eGrid.appendChild(b);});
+  modal.dataset.emoji=isChannel?"📢":"👥";
+  modal.dataset.isChannel=isChannel?"1":"0";
+  $("newGroupName").value="";
+  $("newGroupMembersList").innerHTML="<div class='text-xs text-slate-400 text-center'>فقط تو توی "+(isChannel?"کانال":"گروه")+"ی</div>";
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
 
-/* ===== Edit Chat Info (Group/Channel) ===== */
+async function createGroup(){
+  const name=$("newGroupName").value.trim();
+  if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}
+  const modal=$("newGroupModal");
+  const emoji=modal.dataset.emoji||"👥";
+  const isChannel=modal.dataset.isChannel==="1";
+  const btn=$("createGroupBtn");
+  if(btn){btn.disabled=true;btn.textContent="در حال ساخت...";}
+  
+  try{
+    const full=await jsonbinGetFull();
+    const id=(isChannel?"c_":"g_")+Date.now()+"_"+Math.random().toString(36).slice(2,6);
+    const chatObj={id,type:isChannel?"channel":"group",name:name.slice(0,60),emoji,description:"",avatar:"",members:[myProfile.userId],admins:isChannel?[myProfile.userId]:[],ownerId:myProfile.userId,createdAt:Date.now()};
+    
+    if(isChannel){
+        if(!Array.isArray(full.channels))full.channels=[];
+        full.channels.push(chatObj);
+        if(!full.channelMessages)full.channelMessages={};
+        full.channelMessages[id]=[];
+    } else {
+        if(!Array.isArray(full.groups))full.groups=[];
+        full.groups.push(chatObj);
+        if(!full.groupMessages)full.groupMessages={};
+        full.groupMessages[id]=[];
+    }
+    
+    await jsonbinPutFull(full);
+    
+    messengerConversations.push({...chatObj,type:isChannel?"channel":"group"});
+    messengerMessages[id]=[];
+    
+    $("newGroupModal").classList.add("hidden");
+    $("newGroupModal").classList.remove("flex");
+    showToast((isChannel?"کانال":"گروه")+" ساخته شد 🎉","✅");
+    bumpStat("groupChats");
+    messengerCurrentList=isChannel?"channels":"groups";
+    document.querySelectorAll(".msg-list-tab").forEach(b=>{const isActive=b.dataset.mlist===messengerCurrentList;b.classList.toggle("active",isActive);b.classList.toggle("bg-cyan-600",isActive);b.classList.toggle("text-white",isActive);});
+    renderMessengerList();
+    openMessengerConversation(id);
+  }catch(e){
+      showToast("ساخت نشد: "+e.message,"⚠️");
+  } finally {
+      if(btn){btn.disabled=false;btn.textContent="ساخت ✨";}
+  }
+}
+
 let editingChatId=null;
-function openEditChatInfo(convId){if(!hasProfile())return;const conv=messengerConversations.find(c=>c.id===convId);if(!conv)return;if(conv.ownerId!==myProfile.userId&&!(conv.admins||[]).includes(myProfile.userId)){showToast("فقط سازنده یا ادمین می‌تونه ویرایش کنه","🔒");return;}editingChatId=convId;$("editChatInfoTitle").textContent="ویرایش "+(conv.type==="channel"?"کانال":"گروه");$("editChatInfoName").value=conv.name||"";$("editChatInfoDesc").value=conv.description||"";$("editChatInfoAvatar").value=conv.avatar||"";$("editChatInfoModal").classList.remove("hidden");$("editChatInfoModal").classList.add("flex");}
-async function saveChatInfo(){if(!editingChatId)return;const name=$("editChatInfoName").value.trim();const desc=$("editChatInfoDesc").value.trim();const avatar=$("editChatInfoAvatar").value.trim();if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}try{const full=await jsonbinGetFull();const update=(arr)=>{if(!Array.isArray(arr))return;const idx=arr.findIndex(c=>c.id===editingChatId);if(idx!==-1){arr[idx].name=name.slice(0,60);arr[idx].description=desc.slice(0,300);arr[idx].avatar=avatar;}};update(full.groups);update(full.channels);await jsonbinPutFull(full);const local=messengerConversations.find(c=>c.id===editingChatId);if(local){local.name=name.slice(0,60);local.description=desc.slice(0,300);local.avatar=avatar;}$("editChatInfoModal").classList.add("hidden");$("editChatInfoModal").classList.remove("flex");editingChatId=null;if(messengerCurrentConvId===local?.id){$("convName").textContent=local.name;if(local.avatar)$("convAvatar").innerHTML=`<img src="${local.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.style.display='none'"/>`;else $("convAvatar").textContent=local.emoji||"👥";}renderMessengerList();showToast("ذخیره شد ✅","✅");}catch(e){showToast("ذخیره نشد: "+e.message,"⚠️");}}
+function openEditChatInfo(convId){
+  if(!hasProfile())return;
+  const conv=messengerConversations.find(c=>c.id===convId);
+  if(!conv)return;
+  if(conv.ownerId!==myProfile.userId&&!(conv.admins||[]).includes(myProfile.userId)){showToast("فقط سازنده یا ادمین","🔒");return;}
+  editingChatId=convId;
+  $("editChatInfoTitle").textContent="ویرایش "+(conv.type==="channel"?"کانال":"گروه");
+  $("editChatInfoName").value=conv.name||"";
+  $("editChatInfoDesc").value=conv.description||"";
+  $("editChatInfoAvatar").value=conv.avatar||"";
+  $("editChatInfoModal").classList.remove("hidden");
+  $("editChatInfoModal").classList.add("flex");
+}
+async function saveChatInfo(){
+  if(!editingChatId)return;
+  const name=$("editChatInfoName").value.trim();
+  const desc=$("editChatInfoDesc").value.trim();
+  const avatar=$("editChatInfoAvatar").value.trim();
+  if(!name||name.length<2){showToast("اسم حداقل ۲ حرف","⚠️");return;}
+  try{
+    const full=await jsonbinGetFull();
+    const update=(arr)=>{if(!Array.isArray(arr))return;const idx=arr.findIndex(c=>c.id===editingChatId);if(idx!==-1){arr[idx].name=name.slice(0,60);arr[idx].description=desc.slice(0,300);arr[idx].avatar=avatar;}};
+    update(full.groups);update(full.channels);
+    await jsonbinPutFull(full);
+    const local=messengerConversations.find(c=>c.id===editingChatId);
+    if(local){local.name=name.slice(0,60);local.description=desc.slice(0,300);local.avatar=avatar;}
+    $("editChatInfoModal").classList.add("hidden");
+    $("editChatInfoModal").classList.remove("flex");
+    editingChatId=null;
+    if(messengerCurrentConvId===local?.id){
+      $("convName").textContent=local.name;
+      if(local.avatar)$("convAvatar").innerHTML=`<img src="${local.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" onerror="this.style.display='none'"/>`;
+      else $("convAvatar").textContent=local.emoji||"👥";
+    }
+    renderMessengerList();
+    showToast("ذخیره شد ✅","✅");
+  }catch(e){showToast("ذخیره نشد: "+e.message,"⚠️");}
+}
 
-/* ===== Chat Info Panel (Members/Admins) ===== */
-function openChatInfoPanel(convId){const conv=messengerConversations.find(c=>c.id===convId);if(!conv)return;const isOwner=conv.ownerId===myProfile.userId;const isAdmin=isOwner||(conv.admins||[]).includes(myProfile.userId);$("chatInfoPanelTitle").textContent=conv.name;let html="";if(conv.avatar){html+=`<div class="text-center mb-3"><img src="${conv.avatar}" class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-slate-700" onerror="this.style.display='none'" /></div>`;}else{html+=`<div class="text-center mb-3"><div class="chat-list-avatar mx-auto" style="width:80px;height:80px;font-size:40px">${conv.emoji||"👥"}</div></div>`;}if(conv.description){html+=`<p class="text-sm text-slate-300 text-center mb-3">${escapeHtml(conv.description)}</p>`;}if(isAdmin){html+=`<button onclick="openEditChatInfo('${conv.id}')" class="w-full bg-indigo-600 text-white rounded-xl py-2 text-sm font-bold mb-3">✏️ ویرایش اطلاعات</button>`;}html+=`<p class="text-xs font-bold text-slate-400 mb-2">اعضا (${conv.members.length})</p>`;html+=conv.members.map(mid=>{const isMe=mid===myProfile.userId;const isAdm=(conv.admins||[]).includes(mid)||mid===conv.ownerId;const isOwnerM=mid===conv.ownerId;let label=isMe?"شما":mid.slice(0,8)+"...";if(isOwnerM)label+=" 👑";else if(isAdm)label+=" 🛡️";return `<div class="flex items-center gap-2 p-2 rounded-lg bg-slate-800/50 mb-1"><span class="text-lg">${isMe?myProfile.emoji:"👤"}</span><span class="text-sm flex-1">${escapeHtml(label)}</span>${isOwner&&!isMe&&!isAdm?`<button onclick="promoteToAdmin('${conv.id}','${mid}')" class="text-xs bg-green-700 text-white px-2 py-1 rounded-full">ادمین کن</button>`:""}${isOwner&&isAdm&&!isOwnerM?`<button onclick="demoteAdmin('${conv.id}','${mid}')" class="text-xs bg-red-700 text-white px-2 py-1 rounded-full">حذف ادمین</button>`:""}</div>`;}).join("");html+=`<button onclick="leaveChat('${conv.id}')" class="w-full bg-red-600/50 text-red-300 rounded-xl py-2 text-sm font-bold mt-3">🚪 خروج از ${conv.type==="channel"?"کانال":"گروه"}</button>`;$("chatInfoPanelBody").innerHTML=html;$("chatInfoPanel").classList.remove("hidden");$("chatInfoPanel").classList.add("flex");}
+function openChatInfoPanel(convId){
+  const conv=messengerConversations.find(c=>c.id===convId);
+  if(!conv)return;
+  const isOwner=conv.ownerId===myProfile.userId;
+  const isAdmin=isOwner||(conv.admins||[]).includes(myProfile.userId);
+  $("chatInfoPanelTitle").textContent=conv.name;
+  let html="";
+  if(conv.avatar)html+=`<div class="text-center mb-3"><img src="${conv.avatar}" class="w-24 h-24 rounded-full mx-auto object-cover border-2 border-slate-700" onerror="this.style.display='none'" /></div>`;
+  else html+=`<div class="text-center mb-3"><div class="chat-list-avatar mx-auto" style="width:80px;height:80px;font-size:40px">${conv.emoji||"👥"}</div></div>`;
+  if(conv.description)html+=`<p class="text-sm text-slate-300 text-center mb-3">${escapeHtml(conv.description)}</p>`;
+  if(isAdmin)html+=`<button onclick="openEditChatInfo('${conv.id}')" class="w-full bg-indigo-600 text-white rounded-xl py-2 text-sm font-bold mb-3">✏️ ویرایش اطلاعات</button>`;
+  html+=`<p class="text-xs font-bold text-slate-400 mb-2">اعضا (${conv.members.length})</p>`;
+  html+=conv.members.map(mid=>{
+    const isMe=mid===myProfile.userId;
+    const isAdm=(conv.admins||[]).includes(mid)||mid===conv.ownerId;
+    const isOwnerM=mid===conv.ownerId;
+    let label=isMe?"شما":mid.slice(0,8)+"...";
+    if(isOwnerM)label+=" 👑";else if(isAdm)label+=" 🛡️";
+    return `<div class="flex items-center gap-2 p-2 rounded-lg bg-slate-800/50 mb-1"><span class="text-lg">${isMe?myProfile.emoji:"👤"}</span><span class="text-sm flex-1">${escapeHtml(label)}</span>${isOwner&&!isMe&&!isAdm?`<button onclick="promoteToAdmin('${conv.id}','${mid}')" class="text-xs bg-green-700 text-white px-2 py-1 rounded-full">ادمین کن</button>`:""}${isOwner&&isAdm&&!isOwnerM?`<button onclick="demoteAdmin('${conv.id}','${mid}')" class="text-xs bg-red-700 text-white px-2 py-1 rounded-full">حذف ادمین</button>`:""}</div>`;
+  }).join("");
+  html+=`<button onclick="leaveChat('${conv.id}')" class="w-full bg-red-600/50 text-red-300 rounded-xl py-2 text-sm font-bold mt-3">🚪 خروج از ${conv.type==="channel"?"کانال":"گروه"}</button>`;
+  $("chatInfoPanelBody").innerHTML=html;
+  $("chatInfoPanel").classList.remove("hidden");
+  $("chatInfoPanel").classList.add("flex");
+}
 window.openEditChatInfo=openEditChatInfo;
 window.promoteToAdmin=async function(convId,userId){try{const full=await jsonbinGetFull();const update=(arr)=>{if(!Array.isArray(arr))return;const idx=arr.findIndex(c=>c.id===convId);if(idx!==-1){if(!Array.isArray(arr[idx].admins))arr[idx].admins=[];if(!arr[idx].admins.includes(userId))arr[idx].admins.push(userId);}};update(full.groups);update(full.channels);await jsonbinPutFull(full);const local=messengerConversations.find(c=>c.id===convId);if(local){if(!Array.isArray(local.admins))local.admins=[];if(!local.admins.includes(userId))local.admins.push(userId);}openChatInfoPanel(convId);showToast("ادمین شد ✅","✅");}catch(e){showToast("نشد","⚠️");}};
 window.demoteAdmin=async function(convId,userId){try{const full=await jsonbinGetFull();const update=(arr)=>{if(!Array.isArray(arr))return;const idx=arr.findIndex(c=>c.id===convId);if(idx!==-1&&Array.isArray(arr[idx].admins)){arr[idx].admins=arr[idx].admins.filter(a=>a!==userId);}};update(full.groups);update(full.channels);await jsonbinPutFull(full);const local=messengerConversations.find(c=>c.id===convId);if(local&&Array.isArray(local.admins))local.admins=local.admins.filter(a=>a!==userId);openChatInfoPanel(convId);showToast("ادمین حذف شد","✅");}catch(e){showToast("نشد","⚠️");}};
 window.leaveChat=async function(convId){if(!confirm("مطمئنی می‌خوای خارج بشی؟"))return;try{const full=await jsonbinGetFull();const update=(arr)=>{if(!Array.isArray(arr))return;const idx=arr.findIndex(c=>c.id===convId);if(idx!==-1&&Array.isArray(arr[idx].members)){arr[idx].members=arr[idx].members.filter(m=>m!==myProfile.userId);}};update(full.groups);update(full.channels);await jsonbinPutFull(full);messengerConversations=messengerConversations.filter(c=>c.id!==convId);$("chatInfoPanel").classList.add("hidden");$("chatInfoPanel").classList.remove("flex");closeMessengerConversation();renderMessengerList();showToast("خارج شدی","✅");}catch(e){showToast("نشد","⚠️");}};
 
-/* ===== JSONBin ===== */
-function normalizeBin(raw){let data=raw;if(data&&data.record)data=data.record;if(Array.isArray(data))return{feedbacks:data,publicMessages:[],groups:[],channels:[],groupMessages:{},channelMessages:{},reports:[]};if(data&&typeof data==="object")return{feedbacks:Array.isArray(data.feedbacks)?data.feedbacks:[],publicMessages:Array.isArray(data.publicMessages)?data.publicMessages:[],groups:Array.isArray(data.groups)?data.groups:[],channels:Array.isArray(data.channels)?data.channels:[],groupMessages:(data.groupMessages&&typeof data.groupMessages==="object")?data.groupMessages:{},channelMessages:(data.channelMessages&&typeof data.channelMessages==="object")?data.channelMessages:{},reports:Array.isArray(data.reports)?data.reports:[]};return{feedbacks:[],publicMessages:[],groups:[],channels:[],groupMessages:{},channelMessages:{},reports:[]};}
+function normalizeBin(raw){
+  let data=raw;
+  if(data&&data.record)data=data.record;
+  if(Array.isArray(data))return{feedbacks:data,publicMessages:[],groups:[],channels:[],groupMessages:{},channelMessages:{},pvMessages:{},reports:[]};
+  if(data&&typeof data==="object")return{
+    feedbacks:Array.isArray(data.feedbacks)?data.feedbacks:[],
+    publicMessages:Array.isArray(data.publicMessages)?data.publicMessages:[],
+    groups:Array.isArray(data.groups)?data.groups:[],
+    channels:Array.isArray(data.channels)?data.channels:[],
+    groupMessages:(data.groupMessages&&typeof data.groupMessages==="object")?data.groupMessages:{},
+    channelMessages:(data.channelMessages&&typeof data.channelMessages==="object")?data.channelMessages:{},
+    pvMessages:(data.pvMessages&&typeof data.pvMessages==="object")?data.pvMessages:{},
+    reports:Array.isArray(data.reports)?data.reports:[]
+  };
+  return{feedbacks:[],publicMessages:[],groups:[],channels:[],groupMessages:{},channelMessages:{},pvMessages:{},reports:[]};
+}
 async function jsonbinGetFull(){const url=JSONBIN_CONFIG.BASE_URL+"/latest?meta=false";const key=(JSONBIN_CONFIG.MASTER_KEY||"").trim();let raw=null;if(key){try{const r=await fetch(url,{method:"GET",headers:{"X-Master-Key":key}});if(r.ok){raw=await r.json();}else if(r.status!==401){throw new Error("HTTP "+r.status);}}catch(e){if(!String(e.message).includes("401"))throw e;}if(!raw){try{const r2=await fetch(url,{method:"GET",headers:{"X-Access-Key":key}});if(r2.ok)raw=await r2.json();}catch(e){}}}if(!raw){const rp=await fetch(url,{method:"GET"});if(!rp.ok)throw new Error("HTTP "+rp.status);raw=await rp.json();}return normalizeBin(raw);}
-async function jsonbinPutFull(obj){const url=JSONBIN_CONFIG.BASE_URL;const key=(JSONBIN_CONFIG.MASTER_KEY||"").trim();const body=JSON.stringify({feedbacks:Array.isArray(obj.feedbacks)?obj.feedbacks:[],publicMessages:Array.isArray(obj.publicMessages)?obj.publicMessages:[],groups:Array.isArray(obj.groups)?obj.groups:[],channels:Array.isArray(obj.channels)?obj.channels:[],groupMessages:(obj.groupMessages&&typeof obj.groupMessages==="object")?obj.groupMessages:{},channelMessages:(obj.channelMessages&&typeof obj.channelMessages==="object")?obj.channelMessages:{},reports:Array.isArray(obj.reports)?obj.reports:[]});let lastErr=null;for(const hName of ["X-Master-Key","X-Access-Key"]){try{const r=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json",[hName]:key},body});if(r.ok)return true;if(r.status===401){lastErr=new Error("401");continue;}throw new Error("HTTP "+r.status);}catch(e){lastErr=e;}}throw lastErr||new Error("put failed");}
+async function jsonbinPutFull(obj){const url=JSONBIN_CONFIG.BASE_URL;const key=(JSONBIN_CONFIG.MASTER_KEY||"").trim();const body=JSON.stringify({
+  feedbacks:Array.isArray(obj.feedbacks)?obj.feedbacks:[],
+  publicMessages:Array.isArray(obj.publicMessages)?obj.publicMessages:[],
+  groups:Array.isArray(obj.groups)?obj.groups:[],
+  channels:Array.isArray(obj.channels)?obj.channels:[],
+  groupMessages:(obj.groupMessages&&typeof obj.groupMessages==="object")?obj.groupMessages:{},
+  channelMessages:(obj.channelMessages&&typeof obj.channelMessages==="object")?obj.channelMessages:{},
+  pvMessages:(obj.pvMessages&&typeof obj.pvMessages==="object")?obj.pvMessages:{},
+  reports:Array.isArray(obj.reports)?obj.reports:[]
+});let lastErr=null;for(const hName of ["X-Master-Key","X-Access-Key"]){try{const r=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json",[hName]:key},body});if(r.ok)return true;if(r.status===401){lastErr=new Error("401");continue;}throw new Error("HTTP "+r.status);}catch(e){lastErr=e;}}throw lastErr||new Error("put failed");}
 
-/* ===== AI Chat ===== */
 function renderMoods(){if(!moodBar)return;moodBar.innerHTML="";MOODS.forEach(m=>{const b=document.createElement("button");const lbl=siteLang==="fa"?m.label:m.label_en;b.className=`px-2.5 py-1 rounded-full text-xs border bg-slate-800/60 border-slate-700 text-slate-300 ${m.key===currentMood?"mood-active":""}`;b.innerHTML=`<span class="ml-1">${m.emoji}</span>${escapeHtml(lbl)}`;b.onclick=()=>setMood(m.key);moodBar.appendChild(b);});}
 function setMood(k){currentMood=k;renderMoods();renderQuick();renderAvatar();}
 function renderQuick(){if(!quickBar)return;quickBar.innerHTML="";(QUICK_PROMPTS[currentMood]||[]).forEach(p=>{const b=document.createElement("button");b.className="whitespace-nowrap text-xs px-3 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-slate-300";b.textContent=p;b.onclick=()=>{input.value=p;input.focus();};quickBar.appendChild(b);});}
 async function callAI(messages,maxTokens=CONFIG.MAX_TOKENS,temperature=CONFIG.TEMPERATURE,model=null){const res=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${CONFIG.API_KEY}`},body:JSON.stringify({model:model||CONFIG.MODEL,messages,temperature,max_tokens:maxTokens})});if(!res.ok){throw new Error(`HTTP ${res.status}`);}const data=await res.json();return data.choices?.[0]?.message?.content?.trim()||"";}
-function safeCalc(expr){if(!/^[\d+\-*/().\s]+$/.test(expr))return null;try{const r=Function('"use strict";return ('+expr+')')();return typeof r==="number"&&isFinite(r)?r:null;}catch(e){return null;}}
 const CHAT_HISTORY_KEY="hooshyar_chat_history";
 function saveChatHistory(){try{localStorage.setItem(CHAT_HISTORY_KEY,JSON.stringify(chatStore.slice(-50)));}catch(e){}}
 function loadChatHistory(){try{const raw=localStorage.getItem(CHAT_HISTORY_KEY);if(!raw)return;const arr=JSON.parse(raw);chatStore=[];arr.forEach(m=>{if(m.role==="user"||m.role==="assistant")addMessage(m.role,m.text||"",m.image||null,false);});chat.scrollTop=chat.scrollHeight;}catch(e){}}
@@ -637,7 +1139,6 @@ function hideTyping(){document.getElementById("typing")?.remove();}
 let pendingChatImage=null;
 async function send(){const text=input.value.trim();if(!text&&!pendingChatImage)return;if(isLoading)return;const imageToSend=pendingChatImage;pendingChatImage=null;addMessage("user",text,imageToSend);input.value="";input.style.height="auto";isLoading=true;sendBtn.disabled=true;showTyping();bumpStat("chats");try{const sysBase=siteLang==="fa"?BASE_SYSTEM:BASE_SYSTEM_EN;let messages=[{role:"system",content:sysBase+"\n"+(MOOD_RULES[currentMood]||"")},...history.slice(-6)];if(imageToSend)messages.push({role:"user",content:[{type:"text",text:text||"تحلیل کن"},{type:"image_url",image_url:{url:imageToSend}}]});else messages.push({role:"user",content:text});const r=await callAI(messages);hideTyping();addMessage("assistant",r);history.push({role:"user",content:text||"[عکس]"},{role:"assistant",content:r});}catch(e){hideTyping();addMessage("assistant",siteLang==="fa"?"خطا ⚡":"Error ⚡");}finally{isLoading=false;sendBtn.disabled=false;input.focus();}}
 
-/* ===== Other tabs ===== */
 async function cook(){const ing=$("ingredientsInput").value.trim();if(!ing)return;const result=$("cookResult");result.innerHTML='...';try{const reply=await callAI([{role:"system",content:"سرآشپز فارسی"},{role:"user",content:`مواد: ${ing}`}],900);result.innerHTML=`<div class="lesson-block p-4 text-sm leading-7 whitespace-pre-wrap">${escapeHtml(reply)}</div>`;bumpStat("recipes");}catch(e){result.innerHTML='خطا';}}
 async function loadNews(){const list=$("newsList");if(list)list.innerHTML='دریافت...';try{const reply=await callAI([{role:"system",content:"خبرنگار گیم ۵ خبر"},{role:"user",content:`اخبار گیم`}],900);if(list)list.innerHTML=`<div class="lesson-block p-3 text-sm whitespace-pre-wrap">${escapeHtml(reply)}</div>`;bumpStat("news");}catch(e){if(list)list.innerHTML='خطا';}}
 async function loadSchoolNews(){const list=$("schoolNewsList");if(list)list.innerHTML='دریافت...';try{const reply=await callAI([{role:"system",content:"خبرنگار مدارس"},{role:"user",content:`اخبار مدارس`}],900);if(list)list.innerHTML=`<div class="lesson-block p-3 text-sm whitespace-pre-wrap">${escapeHtml(reply)}</div>`;bumpStat("schools");}catch(e){if(list)list.innerHTML='خطا';}}
@@ -647,12 +1148,11 @@ async function checkRiddle(){if(!currentRiddle)return;const u=$("riddleAnswer").
 async function teach(){const t=$("lessonTopic").value.trim();if(!t)return;try{const r=await callAI([{role:"system",content:"معلم فارسی"},{role:"user",content:t}],500);$("lessonArea").innerHTML=`<div class="lesson-block p-4 text-sm whitespace-pre-wrap">${escapeHtml(r)}</div>`;bumpStat("lessons");}catch(e){}}
 async function findGame(){const name=$("gameNameInput").value.trim();if(!name)return;const result=$("gameResult");result.innerHTML='...';try{const reply=await callAI([{role:"system",content:"متخصص بازی"},{role:"user",content:name}],600);result.innerHTML=`<div class="lesson-block p-4 text-sm leading-7 whitespace-pre-wrap">${escapeHtml(reply)}</div>`;}catch(e){result.innerHTML='خطا';}}
 
-/* ===== Games ===== */
 const WORD_BANK=["کتاب","مدرسه","پنجره","دوستی","آسمان","دریا","پرنده","خورشید","مهتاب","ستاره","باران","آواز","داستان","شعر","قلم","دفتر","چراغ","آینه","گلستان","شکوفه","نسیم","بهار","ساعت","خیابان","بازار","کوچه","پرواز","آرزو","لبخند","شادی","آرامش","امید","عشق","موسیقی","نقاشی","سینما","سفر","جاده","قطار","کشتی","جزیره","ساحل","موج","فانوس","شمع","پروانه","گنجشک","کبوتر","عقاب","شیر","پلنگ","آهو","خرگوش","ماهی","دلفین","اسب","شتر","فیل","زرافه","میمون","پاندا"];
 function pickWord(){const f=WORD_BANK.filter(w=>w.length===5&&!w.includes("‌"));return f[Math.floor(Math.random()*f.length)];}
 let wordGame=null;function startWordGame(){wordGame={target:pickWord(),attempts:[],maxTries:6,done:false};renderWordGame();}
 window.startWordGame=startWordGame;
-function renderWordGame(){const el=$("gameContainer");if(!el)return;let html=`<div class="flex items-center justify-between mb-3"><h2 class="font-bold text-indigo-300">🎯 حدس کلمه</h2><button onclick="exitGame()" class="text-xs bg-slate-700 px-3 py-1.5 rounded-full">بازگشت</button></div>`;wordGame.attempts.forEach(a=>{html+=`<div class="mb-2 text-center">`;for(let i=0;i<5;i++)html+=`<span class="word-letter ${a.result[i]}">${escapeHtml(a.word[i]||"")}</span>`;html+=`</div>`;});for(let r=wordGame.attempts.length;r<wordGame.maxTries;r++){html+=`<div class="mb-2 text-center opacity-30">`;for(let i=0;i<5;i++)html+=`<span class="word-letter">·</span>`;html+=`</div>`;}if(!wordGame.done)html+=`<div class="mt-3 flex gap-2"><input id="wordGuess" maxlength="5" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-center" /><button onclick="submitWordGuess()" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">حدس</button></div><div id="wordFeedback" class="mt-2 text-sm text-center"></div>`;else html+=`<div class="mt-3 text-center p-3 rounded-xl bg-indigo-600/20 border border-indigo-500/40"><div class="font-bold">${wordGame.won?"🎉 بردی!":"😔 باختی!"} کلمه: ${escapeHtml(wordGame.target)}</div><button onclick="startWordGame()" class="mt-2 text-xs bg-indigo-600 px-3 py-1.5 rounded-full font-bold">بازی جدید</button></div>`;el.innerHTML=html;}
+function renderWordGame(){const el=$("gameContainer");if(!el)return;let html=`<div class="flex items-center justify-between mb-3"><h2 class="font-bold text-indigo-300">🎯 حدس کلمه</h2><button onclick="exitGame()" class="text-xs bg-slate-700 px-3 py-1.5 rounded-full">بازگشت</button></div>`;wordGame.attempts.forEach(a=>{html+=`<div class="mb-2 text-center">`;for(let i=0;i<5;i++)html+=`<span class="word-letter ${a.result[i]}">${escapeHtml(a.word[i]||"")}</span>`;html+=`</div>`;});for(let r=wordGame.attempts.length;r<wordGame.maxTries;r++){html+=`<div class="mb-2 text-center opacity-30">`;for(let i=0;i<5;i++)html+=`<span class="word-letter">·</span>`;html+=`</div>`;}if(!wordGame.done)html+=`<div class="mt-3 flex gap-2"><input id="wordGuess" maxlength="5" class="flex-1 rounded-xl px-3 py-2 text-sm text-center" /><button onclick="submitWordGuess()" class="bg-indigo-600 px-4 py-2 rounded-xl text-sm font-bold">حدس</button></div><div id="wordFeedback" class="mt-2 text-sm text-center"></div>`;else html+=`<div class="mt-3 text-center p-3 rounded-xl bg-indigo-600/20 border border-indigo-500/40"><div class="font-bold">${wordGame.won?"🎉 بردی!":"😔 باختی!"} کلمه: ${escapeHtml(wordGame.target)}</div><button onclick="startWordGame()" class="mt-2 text-xs bg-indigo-600 px-3 py-1.5 rounded-full font-bold">بازی جدید</button></div>`;el.innerHTML=html;}
 function submitWordGuess(){const gv=($("wordGuess").value||"").trim();if(!gv||gv.length!==5){$("wordFeedback").textContent="❗ ۵ حرف";return;}const t=wordGame.target;const r=new Array(5).fill("absent");const tl=t.split("");for(let i=0;i<5;i++)if(gv[i]===t[i]){r[i]="correct";tl[i]=null;}for(let i=0;i<5;i++){if(r[i]==="correct")continue;const idx=tl.indexOf(gv[i]);if(idx!==-1){r[i]="present";tl[idx]=null;}}wordGame.attempts.push({word:gv,result:r});if(gv===t){wordGame.done=true;wordGame.won=true;bumpStat("games");addCoins(15);}else if(wordGame.attempts.length>=wordGame.maxTries){wordGame.done=true;wordGame.won=false;bumpStat("games");}renderWordGame();}
 window.submitWordGuess=submitWordGuess;
 let rpsState={user:0,ai:0,round:0};function startRPS(){rpsState={user:0,ai:0,round:0};renderRPS();}
@@ -671,42 +1171,36 @@ function openGame(name){$("tab-play").classList.add("hidden");document.getElemen
 function exitGame(){$("gameWrap")?.remove();$("tab-play").classList.remove("hidden");}
 window.exitGame=exitGame;
 
-/* ===== Stats ===== */
 function loadStats(){try{const s=localStorage.getItem("hooshyar_stats");if(s)stats={...stats,...JSON.parse(s)};const a=localStorage.getItem("hooshyar_achievements");if(a)achievements=JSON.parse(a);}catch(e){}}
 function saveStats(){localStorage.setItem("hooshyar_stats",JSON.stringify(stats));checkAchievements();renderStats();}
 function bumpStat(k){stats[k]=(stats[k]||0)+1;saveStats();}
 function checkAchievements(){ACHIEVEMENTS.forEach(a=>{if(!achievements.includes(a.id)&&a.check(stats)){achievements.push(a.id);showNotifBanner("🏆 دستاورد جدید!",a.name,{icon:a.icon,color:"#22c55e"});}});localStorage.setItem("hooshyar_achievements",JSON.stringify(achievements));renderAchievements();}
-function renderStats(){const g=$("statsGrid");if(!g)return;const items=[{i:"💬",l:"چت",v:stats.chats},{i:"👥",l:"هم‌گپ",v:stats.publicChats||0},{i:"👨‍👩‍👧",l:"گروه",v:stats.groupChats||0},{i:"🎮",l:"بازی",v:stats.games},{i:"🎡",l:"گردونه",v:stats.spins||0},{i:"🪙",l:"سکه",v:coins},{i:"🍳",l:"آشپزی",v:stats.recipes},{i:"📸",l:"عکس",v:stats.photos}];g.innerHTML=items.map(x=>`<div class="stat-card rounded-xl p-3 text-center"><div class="text-2xl mb-1">${x.i}</div><div class="text-xl font-bold text-indigo-300">${x.v}</div><div class="text-[10px] text-slate-400">${x.l}</div></div>`).join("");renderChart();}
-function renderChart(){const c=$("chartArea");if(!c)return;const data=[{l:"چت",v:stats.chats},{l:"هم‌گپ",v:stats.publicChats||0},{l:"گروه",v:stats.groupChats||0},{l:"بازی",v:stats.games},{l:"گردونه",v:stats.spins||0},{l:"صدا",v:stats.voices}];const max=Math.max(...data.map(d=>d.v),1);c.innerHTML=`<div class="flex items-end justify-around h-32 gap-2">${data.map(d=>`<div class="flex flex-col items-center flex-1"><div class="text-[10px] text-slate-400 mb-1">${d.v}</div><div class="w-full rounded-t-lg" style="height:${Math.max(4,(d.v/max)*100)}%;background:linear-gradient(to top,var(--theme-primary),var(--theme-accent));"></div><div class="text-[9px] text-slate-400 mt-1">${d.l}</div></div>`).join("")}</div>`;}
+function renderStats(){const g=$("statsGrid");if(!g)return;const items=[{i:"💬",l:"چت",v:stats.chats},{i:"👥",l:"هم‌گپ",v:stats.publicChats||0},{i:"👨‍👩‍👧",l:"گروه",v:stats.groupChats||0},{i:"💌",l:"خصوصی",v:stats.pvChats||0},{i:"🎮",l:"بازی",v:stats.games},{i:"🎡",l:"گردونه",v:stats.spins||0},{i:"🪙",l:"سکه",v:coins},{i:"🍳",l:"آشپزی",v:stats.recipes}];g.innerHTML=items.map(x=>`<div class="stat-card rounded-xl p-3 text-center"><div class="text-2xl mb-1">${x.i}</div><div class="text-xl font-bold text-indigo-300">${x.v}</div><div class="text-[10px] text-slate-400">${x.l}</div></div>`).join("");renderChart();}
+function renderChart(){const c=$("chartArea");if(!c)return;const data=[{l:"چت",v:stats.chats},{l:"هم‌گپ",v:stats.publicChats||0},{l:"گروه",v:stats.groupChats||0},{l:"خصوصی",v:stats.pvChats||0},{l:"بازی",v:stats.games},{l:"گردونه",v:stats.spins||0}];const max=Math.max(...data.map(d=>d.v),1);c.innerHTML=`<div class="flex items-end justify-around h-32 gap-2">${data.map(d=>`<div class="flex flex-col items-center flex-1"><div class="text-[10px] text-slate-400 mb-1">${d.v}</div><div class="w-full rounded-t-lg" style="height:${Math.max(4,(d.v/max)*100)}%;background:linear-gradient(to top,var(--theme-primary),var(--theme-accent));"></div><div class="text-[9px] text-slate-400 mt-1">${d.l}</div></div>`).join("")}</div>`;}
 function renderAchievements(){const g=$("achievementsGrid");if(!g)return;g.innerHTML=ACHIEVEMENTS.map(a=>`<div class="text-center"><div class="text-4xl mb-1">${a.icon}</div><div class="text-xs font-bold">${a.name}</div><div class="text-[9px] text-slate-400">${a.desc}</div></div>`).join("");}
 
-/* ===== Theme ===== */
 function applyTheme(name){const t=THEMES[name];if(!t)return;if(t.locked&&!hasUnlock(t.unlockId)){showToast("این تم قفله","🔒");return;}const r=document.documentElement.style;Object.keys(t).forEach(k=>{if(!["name","preview","locked","unlockId"].includes(k))r.setProperty("--theme-"+k,t[k]);});["orb1","orb2","orb3"].forEach(k=>r.setProperty("--"+k,t[k]));settings.theme=name;}
 function applyFontScale(v){document.documentElement.style.fontSize=v+"%";settings.fontScale=v;const f=$("fontValue");if(f)f.textContent=(siteLang==="fa"?v.toLocaleString("fa-IR")+"٪":v+"%");}
 function applyFaFont(f){document.documentElement.style.setProperty('--fa-font',f);settings.faFont=f;try{localStorage.setItem("hooshyar_fa_font",f);}catch(e){}}
 function applyEnFont(f){document.documentElement.style.setProperty('--en-font',f);settings.enFont=f;try{localStorage.setItem("hooshyar_en_font",f);}catch(e){}}
 function renderThemeGrid(){const g=$("themeGrid");if(!g)return;g.innerHTML="";Object.entries(THEMES).forEach(([k,t])=>{const sw=document.createElement("button");const locked=t.locked&&!hasUnlock(t.unlockId);sw.className=`theme-swatch ${settings.theme===k?"active":""} ${locked?"locked":""}`;sw.style.background=t.preview;sw.title=t.name;sw.onclick=()=>{applyTheme(k);renderThemeGrid();};g.appendChild(sw);});}
 
-/* ===== Tabs ===== */
 function switchTab(name){document.querySelectorAll(".tab-panel").forEach(p=>p.classList.add("hidden"));const el=$("tab-"+name);if(el)el.classList.remove("hidden");document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));const isMain=["chat","messenger","play","news","wheel"].includes(name);if(!isMain)document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));if(name==="wheel"){wheelCanvasInit();updateWheelCountdown();renderInventory();updateCoinsUI();}if(name==="reminders"){updateTime12UI();updateLiveClock();startLiveClock();}if(name==="messenger"){loadMessengerAll();}}
 window.switchTab=switchTab;
 function renderMoreGrid(){const mg=$("moreGrid");if(!mg)return;mg.innerHTML="";MORE_TABS.forEach(t=>{const b=document.createElement("button");b.className="more-item rounded-xl p-2 bg-slate-800/60 border border-slate-700 text-center";const label=siteLang==="fa"?t.fa:t.en;b.innerHTML=`<div class="text-xl">${t.icon}</div><div class="text-[9px] mt-0.5">${escapeHtml(label)}</div>`;b.onclick=()=>{$("moreMenu").classList.add("hidden");switchTab(t.key);};mg.appendChild(b);});}
 
-/* ===== Galaxy ===== */
 const galaxyCanvas=document.getElementById("galaxyCanvas");const gctx=galaxyCanvas.getContext("2d");let stars=[],nebulaParticles=[];
 function resizeGalaxy(){galaxyCanvas.width=window.innerWidth;galaxyCanvas.height=window.innerHeight;initStars();}
 function initStars(){const count=Math.floor((window.innerWidth*window.innerHeight)/4000);stars=[];for(let i=0;i<count;i++){stars.push({x:Math.random()*galaxyCanvas.width,y:Math.random()*galaxyCanvas.height,r:Math.random()*1.8+0.3,alpha:Math.random()*0.8+0.2,speed:Math.random()*0.3+0.05,twinklePhase:Math.random()*Math.PI*2,color:Math.random()<0.2?"#a78bfa":Math.random()<0.1?"#f0abfc":"#ffffff"});}nebulaParticles=[];for(let i=0;i<20;i++){nebulaParticles.push({x:Math.random()*galaxyCanvas.width,y:Math.random()*galaxyCanvas.height,r:Math.random()*120+60,vx:(Math.random()-0.5)*0.15,vy:(Math.random()-0.5)*0.15,hue:Math.random()*360,alpha:Math.random()*0.08+0.02});}}
 function drawGalaxy(){gctx.clearRect(0,0,galaxyCanvas.width,galaxyCanvas.height);nebulaParticles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<-p.r)p.x=galaxyCanvas.width+p.r;if(p.x>galaxyCanvas.width+p.r)p.x=-p.r;if(p.y<-p.r)p.y=galaxyCanvas.height+p.r;if(p.y>galaxyCanvas.height+p.r)p.y=-p.r;const grad=gctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);grad.addColorStop(0,`hsla(${p.hue},80%,60%,${p.alpha})`);grad.addColorStop(1,`hsla(${p.hue},80%,60%,0)`);gctx.fillStyle=grad;gctx.beginPath();gctx.arc(p.x,p.y,p.r,0,Math.PI*2);gctx.fill();});stars.forEach(s=>{s.twinklePhase+=0.02;const alpha=s.alpha*(0.7+0.3*Math.sin(s.twinklePhase));gctx.beginPath();gctx.arc(s.x,s.y,s.r,0,Math.PI*2);gctx.fillStyle=s.color;gctx.globalAlpha=alpha;gctx.fill();s.y+=s.speed*0.3;if(s.y>galaxyCanvas.height+10){s.y=-10;s.x=Math.random()*galaxyCanvas.width;}});gctx.globalAlpha=1;requestAnimationFrame(drawGalaxy);}
 window.addEventListener("resize",resizeGalaxy);resizeGalaxy();drawGalaxy();
 
-/* ===== Notifications ===== */
 const NOTIF_QUEUE=[];let notifActive=false;
 function showNotifBanner(title,message,options={}){return new Promise((resolve)=>{NOTIF_QUEUE.push({title,message,options,resolve});processNotifQueue();});}
 function processNotifQueue(){if(notifActive||NOTIF_QUEUE.length===0)return;notifActive=true;const{title,message,options,resolve}=NOTIF_QUEUE.shift();const icon=options.icon||"🔔";const accentColor=options.color||"var(--theme-primary)";const duration=options.duration||4000;const banner=document.createElement("div");banner.className="notif-top-banner";banner.style.transform="translate(-50%,-120%)";banner.style.transition="transform .4s ease,opacity .3s ease";banner.style.opacity="0";banner.style.zIndex="9999";banner.style.position="fixed";banner.style.top="10px";banner.style.left="50%";banner.innerHTML=`<div class="relative rounded-2xl p-3 shadow-2xl backdrop-blur-xl overflow-hidden" style="background:rgba(15,23,42,0.95);border:1px solid ${accentColor};"><div class="flex items-start gap-3 pt-1"><div class="text-3xl flex-shrink-0">${icon}</div><div class="flex-1 min-w-0"><div class="font-bold text-sm text-white mb-0.5">${escapeHtml(title)}</div><div class="text-xs text-slate-300 leading-5">${escapeHtml(message)}</div></div><button class="notifClose text-slate-400 text-lg">✕</button></div></div>`;document.body.appendChild(banner);requestAnimationFrame(()=>{banner.style.transform="translate(-50%,0)";banner.style.opacity="1";});if(options.sound!==false)playNotifSound();let closed=false;const closeBanner=()=>{if(closed)return;closed=true;banner.style.transform="translate(-50%,-120%)";banner.style.opacity="0";setTimeout(()=>{banner.remove();notifActive=false;if(resolve)resolve("closed");processNotifQueue();},400);};banner.querySelector(".notifClose")?.addEventListener("click",closeBanner);setTimeout(closeBanner,duration);}
 function playNotifSound(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const now=ctx.currentTime;const o1=ctx.createOscillator();const g1=ctx.createGain();o1.type="sine";o1.frequency.setValueAtTime(880,now);g1.gain.setValueAtTime(0.12,now);g1.gain.exponentialRampToValueAtTime(0.01,now+0.25);o1.connect(g1);g1.connect(ctx.destination);o1.start(now);o1.stop(now+0.25);}catch(e){}}
 function showToast(msg,icon="✨",title=""){showNotifBanner(title||"هوش‌یار",msg,{icon,duration:3000});}
 
-/* ===== Reminders ===== */
 function loadReminders(){try{const r=localStorage.getItem("hooshyar_reminders");if(r)reminders=JSON.parse(r);reminders=reminders.filter(r=>new Date(r.time).getTime()>Date.now()-60000);}catch(e){}}
 function saveReminders(){localStorage.setItem("hooshyar_reminders",JSON.stringify(reminders));}
 function addReminder(text,timeMs){reminders.push({id:Date.now(),text,time:new Date(timeMs).toISOString(),notified:false});saveReminders();renderReminders();showNotifBanner("⏰ یادآور ثبت شد",text,{icon:"⏰"});}
@@ -714,7 +1208,6 @@ function checkReminders(){const now=Date.now();reminders.forEach(r=>{if(r.notifi
 function renderReminders(){const el=$("reminderList");if(!el)return;if(reminders.length===0){el.innerHTML='<div class="text-center text-slate-400 text-xs py-2">هنوز یادآوری نداری</div>';return;}el.innerHTML=reminders.sort((a,b)=>new Date(a.time)-new Date(b.time)).map(r=>`<div class="glass rounded-xl p-2 text-sm flex items-center gap-2 ${r.notified?"opacity-50":""}"><span>⏰</span><div class="flex-1"><div class="text-slate-200">${escapeHtml(r.text)}</div><div class="text-[10px] text-slate-400">${use12Hour?fmtTime12(new Date(r.time),false):fmtTime24(new Date(r.time),false)}</div></div><button onclick="deleteReminder(${r.id})" class="text-red-400 text-xs px-2">✕</button></div>`).join("");}
 window.deleteReminder=function(id){reminders=reminders.filter(r=>r.id!==id);saveReminders();renderReminders();};
 
-/* ===== Other ===== */
 let codeMode="explain";function setupCode(){document.querySelectorAll(".code-tab").forEach(b=>{b.onclick=()=>{document.querySelectorAll(".code-tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");codeMode=b.dataset.code;if(codeMode==="generate"){$("codeInputArea").classList.add("hidden");$("codePromptArea").classList.remove("hidden");}else{$("codeInputArea").classList.remove("hidden");$("codePromptArea").classList.add("hidden");}};});$("codeSubmitBtn").onclick=async()=>{const code=$("codeInput").value.trim(),p=$("codePrompt").value.trim();const u=codeMode==="generate"?p:code;if(!u)return;$("codeResult").innerHTML='...';try{const reply=await callAI([{role:"system",content:"برنامه‌نویس"},{role:"user",content:u}],1000);$("codeResult").innerHTML=`<div class="code-output">${escapeHtml(reply)}</div>`;bumpStat("codes");}catch(e){}};$("codeClearBtn").onclick=()=>{$("codeInput").value="";$("codeResult").innerHTML="";};}
 let langMode="chat";function setupLang(){$("langToggleBtn").onclick=()=>{$("langMain").classList.remove("hidden");};document.querySelectorAll(".lang-mode-tab").forEach(b=>{b.onclick=()=>{document.querySelectorAll(".lang-mode-tab").forEach(x=>x.classList.remove("active","bg-indigo-600","text-white"));b.classList.add("active","bg-indigo-600","text-white");langMode=b.dataset.mode;["langChat","langGrammar","langTranslate"].forEach(id=>$(id).classList.add("hidden"));if(langMode==="chat")$("langChat").classList.remove("hidden");else if(langMode==="grammar")$("langGrammar").classList.remove("hidden");else $("langTranslate").classList.remove("hidden");};});$("langSendBtn").onclick=async()=>{const t=$("langInput").value.trim();if(!t)return;$("langMessages").innerHTML+=`<div class="text-right"><span class="bg-indigo-600 px-3 py-1 rounded-xl text-sm inline-block">${escapeHtml(t)}</span></div>`;$("langInput").value="";try{const r=await callAI([{role:"system",content:"language tutor"},{role:"user",content:t}],400);$("langMessages").innerHTML+=`<div><span class="glass px-3 py-1 rounded-xl text-sm inline-block">${escapeHtml(r)}</span></div>`;}catch(e){}};$("grammarBtn").onclick=async()=>{const t=$("grammarInput").value.trim();if(!t)return;try{const r=await callAI([{role:"system",content:"grammar"},{role:"user",content:t}],400);$("grammarResult").innerHTML=`<div class="lesson-block p-3 text-sm">${escapeHtml(r)}</div>`;}catch(e){}};$("transBtn").onclick=async()=>{const t=$("transInput").value.trim();if(!t)return;try{const r=await callAI([{role:"system",content:`translate ${$("srcLang").value} to ${$("dstLang").value}`},{role:"user",content:t}],400);$("transResult").textContent=r;}catch(e){}};$("backLangBtn").onclick=()=>$("langMain").classList.add("hidden");}
 const CITY_COORDS={"تهران":{lat:35.6892,lon:51.3890},"اصفهان":{lat:32.6546,lon:51.6680},"مشهد":{lat:36.2605,lon:59.6168}};
@@ -728,7 +1221,6 @@ function setupFeedback(){const sr=$("starRating");sr.innerHTML="";for(let i=1;i<
 async function loadServerFeedbacks(){try{const full=await jsonbinGetFull();feedbacks=full.feedbacks||[];renderFeedbacks();}catch(e){}}
 function renderFeedbacks(){const list=$("feedbackList");const avg=$("avgRating");if(!list)return;if(!feedbacks||!feedbacks.length){list.innerHTML='<div class="text-center text-slate-400 text-xs py-2">هنوز نظری نیست</div>';if(avg)avg.textContent="";return;}const sum=feedbacks.reduce((a,b)=>a+(b.rating||0),0);const av=(sum/feedbacks.length).toFixed(1);if(avg)avg.innerHTML=`میانگین: <span class="text-yellow-400 font-bold">${av}</span> / 5`;list.innerHTML=feedbacks.slice().reverse().slice(0,50).map(f=>`<div class="glass rounded-xl p-2 text-xs"><span class="text-yellow-400">${"★".repeat(f.rating||0)}</span> <span>${escapeHtml(f.text||"—")}</span></div>`).join("");}
 
-/* ===== Init ===== */
 function init(){
   loadStats();loadReminders();loadAvatarData();loadProgress();updateMyProfileUI();applySiteLang(siteLang);
   renderAvatar();renderStats();renderAchievements();renderReminders();renderFeedbacks();renderThemeGrid();applyTheme(settings.theme);applyFontScale(100);loadChatHistory();loadServerFeedbacks();renderInventory();updateCoinsUI();applyUnlockVisuals();
@@ -740,9 +1232,9 @@ function init(){
   if($("closeNewGroupModal"))$("closeNewGroupModal").onclick=()=>{$("newGroupModal").classList.add("hidden");$("newGroupModal").classList.remove("flex");};
   if($("createGroupBtn"))$("createGroupBtn").onclick=createGroup;
   if($("msgSendBtn"))$("msgSendBtn").onclick=sendMessengerMsg;
-  if($("messengerInput"))$("messengerInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessengerMsg();}});
+  if($("messengerInput"))$("messengerInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(pvCurrentPeerId)sendPvMessage();else sendMessengerMsg();}});
   if($("msgImageBtn"))$("msgImageBtn").onclick=()=>$("msgImageInput").click();
-  if($("msgImageInput"))$("msgImageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>500*1024){showToast("عکس حداکثر ۵۰۰KB","⚠️");return;}const r=new FileReader();r.onload=ev=>sendMessengerMedia("image",ev.target.result);r.readAsDataURL(f);};
+  if($("msgImageInput"))$("msgImageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>500*1024){showToast("عکس حداکثر ۵۰۰KB","⚠️");return;}const r=new FileReader();r.onload=ev=>{if(pvCurrentPeerId)sendPvMedia("image",ev.target.result);else sendMessengerMedia("image",ev.target.result);};r.readAsDataURL(f);};
   if($("cancelReplyBtn"))$("cancelReplyBtn").onclick=()=>{messengerReplyTo=null;updateReplyBar();};
   if($("closeEditMsgModal"))$("closeEditMsgModal").onclick=()=>{$("editMsgModal").classList.add("hidden");$("editMsgModal").classList.remove("flex");messengerEditingMsgId=null;};
   if($("saveEditMsgBtn"))$("saveEditMsgBtn").onclick=saveEditedMsg;
@@ -751,6 +1243,7 @@ function init(){
   if($("cancelReportBtn"))$("cancelReportBtn").onclick=()=>{$("reportModal").classList.add("hidden");$("reportModal").classList.remove("flex");};
   if($("submitReportBtn"))$("submitReportBtn").onclick=submitReport;
   if($("closeProfileModal"))$("closeProfileModal").onclick=()=>{$("profileModal").classList.add("hidden");$("profileModal").classList.remove("flex");};
+  if($("closeUserProfileModal"))$("closeUserProfileModal").onclick=()=>{$("userProfileModal").classList.add("hidden");$("userProfileModal").classList.remove("flex");};
   if($("closeEditChatInfoModal"))$("closeEditChatInfoModal").onclick=()=>{$("editChatInfoModal").classList.add("hidden");$("editChatInfoModal").classList.remove("flex");editingChatId=null;};
   if($("saveChatInfoBtn"))$("saveChatInfoBtn").onclick=saveChatInfo;
   if($("editChatInfoAvatarFile"))$("editChatInfoAvatarFile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>500*1024){showToast("عکس حداکثر ۵۰۰KB","⚠️");return;}const r=new FileReader();r.onload=ev=>{$("editChatInfoAvatar").value=ev.target.result;};r.readAsDataURL(f);};
@@ -777,7 +1270,7 @@ function init(){
   if($("siteLangBtn"))$("siteLangBtn").onclick=()=>{applySiteLang(siteLang==="fa"?"en":"fa");showToast(siteLang==="fa"?"فارسی 🇮🇷":"English 🇺🇸","🌍");};
   if($("siteFaBtn"))$("siteFaBtn").onclick=()=>applySiteLang("fa");
   if($("siteEnBtn"))$("siteEnBtn").onclick=()=>applySiteLang("en");
-  if($("avatarBtn"))$("avatarBtn").onclick=openAvatarModal;
+  if($("avatarBtn"))$("avatarBtn").onclick=openProfileEdit;
   if($("closeAvatar"))$("closeAvatar").onclick=()=>{$("avatarModal").classList.add("hidden");$("avatarModal").classList.remove("flex");};
   if($("saveAvatar"))$("saveAvatar").onclick=()=>{saveAvatarData();$("avatarModal").classList.add("hidden");$("avatarModal").classList.remove("flex");};
   if($("resetAvatar"))$("resetAvatar").onclick=()=>{avatarData={type:"emoji",value:"🤖"};renderAvatar();saveAvatarData();};
@@ -797,17 +1290,37 @@ function init(){
   document.querySelectorAll(".city-chip").forEach(b=>b.onclick=()=>getWeather(b.dataset.city));
   if($("webSearchBtn"))$("webSearchBtn").onclick=async()=>{const q=$("webSearchInput").value.trim();if(!q)return;try{const r=await callAI([{role:"system",content:"جستجو"},{role:"user",content:q}],600);$("webSearchResult").textContent=r;}catch(e){}};
   if($("exportJsonBtn"))$("exportJsonBtn").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({stats,feedbacks,coins,unlocks,inventory,myProfile},null,2)],{type:"application/json"}));a.download="hooshyar.json";a.click();};
-  if($("resetStatsBtn"))$("resetStatsBtn").onclick=()=>{if(confirm("پاک شود؟")){stats={chats:0,riddles:0,games:0,photos:0,summaries:0,voices:0,lessons:0,codes:0,news:0,recipes:0,schools:0,feedback:0,donated:0,spins:0,publicChats:0,groupChats:0};achievements=[];saveStats();}};
+  if($("resetStatsBtn"))$("resetStatsBtn").onclick=()=>{if(confirm("پاک شود؟")){stats={chats:0,riddles:0,games:0,photos:0,summaries:0,voices:0,lessons:0,codes:0,news:0,recipes:0,schools:0,feedback:0,donated:0,spins:0,publicChats:0,groupChats:0,pvChats:0};achievements=[];saveStats();}};
   if($("wheelSpinBtn"))$("wheelSpinBtn").onclick=wheelSpin;
   if($("wheelCenterBtn"))$("wheelCenterBtn").onclick=wheelSpin;
   if($("time12Btn"))$("time12Btn").onclick=()=>{use12Hour=!use12Hour;localStorage.setItem("hooshyar_12h",use12Hour?"true":"false");updateTime12UI();renderReminders();updateLiveClock();updateWheelCountdown();renderMessengerMessages();};
   wheelCanvasInit();updateWheelCountdown();updateTime12UI();startLiveClock();
   setInterval(updateWheelCountdown,1000);
   if(chat.children.length===0)addMessage("assistant","سلام! من هوش‌یارم 🤖💜");
-  setTimeout(()=>{if(!hasProfile())openProfileSetupIfNeeded();},800);
+  setTimeout(()=>{
+      if(!hasProfile()){
+          openProfileSetupIfNeeded();
+      }
+  }, 100);
+}
+async function sendPvMedia(kind,dataUrl){
+  if(!pvCurrentPeerId)return;
+  try{
+    const full=await jsonbinGetFull();
+    if(!full.pvMessages)full.pvMessages={};
+    const key=pvKey(myProfile.userId,pvCurrentPeerId);
+    if(!full.pvMessages[key])full.pvMessages[key]=[];
+    const msg={id:"pv_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),userId:myProfile.userId,name:myProfile.name,emoji:myProfile.emoji,date:Date.now()};
+    if(kind==="image")msg.image=dataUrl;
+    full.pvMessages[key].push(msg);
+    if(full.pvMessages[key].length>200)full.pvMessages[key]=full.pvMessages[key].slice(-200);
+    await jsonbinPutFull(full);
+    pvMessages=full.pvMessages[key];
+    renderPvMessages();
+  }catch(e){showToast("ارسال نشد","⚠️");}
 }
 function applySiteLang(lang){siteLang=lang;try{localStorage.setItem("hooshyar_site_lang",lang);}catch(e){}document.documentElement.lang=lang==="fa"?"fa":"en";document.documentElement.dir=lang==="fa"?"rtl":"ltr";document.body.classList.toggle("lang-en",lang!=="fa");document.querySelectorAll("[data-fa]").forEach(el=>{const v=lang==="fa"?el.dataset.fa:el.dataset.en;if(v!=null)el.textContent=v;});document.querySelectorAll("[data-fa-ph]").forEach(el=>{el.placeholder=lang==="fa"?el.dataset.faPh:el.dataset.enPh;});const b=$("siteLangBtn");if(b)b.textContent=lang==="fa"?"🇺🇸 EN":"🇮🇷 FA";renderMoods();renderQuick();renderMoreGrid();updateTime12UI();renderReminders();updateCoinsUI();}
 document.addEventListener("DOMContentLoaded",init);
 </script>
 </body>
-      </html>
+                                                                                                      </html>
